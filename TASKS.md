@@ -24,6 +24,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Colección de Postman (`courses.postman.json`) con tests automáticos.
 - ✅ Probar el flujo CRUD completo en local (crear, listar, obtener, actualizar y eliminar).
 - ✅ Probar los casos de error (id inexistente, id mal formado, campos obligatorios vacíos, ruta desconocida).
+- ✅ Responder con 400 cuando el JSON de la petición está mal escrito, con su prueba en `requests.http` y Postman.
 - ✅ Comprobar la persistencia en MongoDB Atlas mediante lectura posterior desde la API.
 
 ## Frontend

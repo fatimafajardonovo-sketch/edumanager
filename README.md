@@ -102,6 +102,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 19 | El formulario fijo (sticky) dejaba el botón de guardar fuera de la pantalla, y apilar sus campos lo hizo aún más alto. | Al probar a 740×360 y 1280×720. | El formulario solo se fija si cabe entero en la ventana. Como en el resto de tamaños puede quedar fuera de la vista, "Editar" vuelve a él. |
 | 20 | Los botones de las tarjetas medían 40 px, "Ver detalle" se partía en dos líneas y el hover se quedaba pegado en pantallas táctiles. | Al revisar el diseño móvil a 375 y 740 px. | Los botones miden al menos 44 px y no parten su texto; el hover se limita a dispositivos con ratón, y se añadieron `100dvh` y `prefers-reduced-motion`. |
 | 21 | `PLAN.md` conservaba barras invertidas y `&nbsp;` de pegar el texto desde Google Docs, y varios commits de documentación usaban `feat:` en lugar de `docs:`. | Al revisar la documentación y el historial de Git antes de la entrega. | Se limpió el formato, se corrigieron los prefijos de esos commits y se fijó la norma en `AGENTS.md`. |
+| 22 | Un JSON mal escrito en el cuerpo de la petición devolvía un 500, aunque el error era del cliente. | Al probar la API desplegada con un JSON incompleto. | `errorHandler` reconoce el error de `express.json` y responde con un 400 y el mensaje "JSON no válido". |
 
 ## Reflexión sobre el uso de IA
 

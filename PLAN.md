@@ -95,3 +95,4 @@ El proyecto se desarrolló en un solo día, así que las entradas se ordenan por
 | 20/12/2026 | 17:45 | Se dio un ancho mínimo a los selects de los filtros en pantallas estrechas para que "Programación" se lea completo. |
 | 20/12/2026 | 17:46 | Se usó `100dvh` con `100vh` como alternativa, se limitó el hover de los botones a dispositivos con ratón y se respetó `prefers-reduced-motion`. |
 | 20/12/2026 | 17:48 | Se limpió el formato de este documento, se ordenó el historial por hora, se completaron `.gitignore` y `.gitattributes`, y se ampliaron `AGENTS.md` y `SKILLS.md`. |
+| 20/12/2026 | 17:53 | La API responde con 400, en lugar de 500, cuando el JSON de la petición está mal escrito; se añadió la prueba a `requests.http` y a Postman. |

@@ -60,3 +60,9 @@ Content-Type: application/json
 
 ### 10. Comprobar respuesta JSON 404 para una ruta desconocida
 GET {{base}}/api/ruta-inexistente
+
+### 11. Comprobar respuesta JSON 400 para un JSON mal escrito
+POST {{base}}/api/courses
+Content-Type: application/json
+
+{ "titulo": 
