@@ -45,6 +45,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Reutilizar las etiquetas de categoría y nivel entre las tarjetas y el detalle.
 - ✅ Pasar desde el detalle al formulario de edición del curso seleccionado.
 - ✅ Verificado en producción: búsqueda sin tildes y filtros combinados; detalle mediante `GET /api/courses/:id` con fechas, cierre y paso a edición.
+- ✅ Mostrar completos los datos de las tarjetas; verificado a 905 px con nombres largos del profesor en varias líneas.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.

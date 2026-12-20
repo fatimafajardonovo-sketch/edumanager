@@ -429,13 +429,11 @@ h2 {
 }
 
 .course-details dd {
-  overflow: hidden;
   margin: 0;
   color: #49454a;
   font-size: 12px;
   font-weight: 650;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .course-date {
