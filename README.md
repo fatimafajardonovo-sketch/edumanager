@@ -1,6 +1,23 @@
 # edumanager
 Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consultar, editar y eliminar cursos formativos. Desarrollado con apoyo crítico de IA.
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+    usuario["Usuario"]
+    frontend["Frontend<br/>React + Vite<br/>Vercel"]
+    api["API REST<br/>Node.js + Express<br/>Vercel"]
+    modelo["Modelo Course<br/>Mongoose"]
+    atlas[("MongoDB Atlas")]
+
+    usuario --> frontend
+    frontend -->|"fetch · HTTP/JSON · CRUD"| api
+    api -->|"respuesta JSON"| frontend
+    api --> modelo
+    modelo <-->|"lectura y escritura"| atlas
+```
+
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y desplegado en [Vercel](https://edumanager-tawny.vercel.app/). La API responde en `/api/courses` y los datos se guardan en MongoDB Atlas.

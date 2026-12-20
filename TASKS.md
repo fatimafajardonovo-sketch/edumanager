@@ -48,7 +48,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 
 ## Documentación
 - ✅ README: descripción, instalación, URLs de despliegue, uso de IA y reflexión.
-- ⬜ Añadir un diagrama Mermaid al README.
+- ✅ Añadir un diagrama Mermaid al README.
 - ✅ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
 - ✅ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
 - ✅ Añadir la reflexión final sobre el proceso con IA.
