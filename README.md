@@ -3,9 +3,8 @@ Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consulta
 
 ## Estado actual
 
-- **Backend:** CRUD de cursos implementado y probado localmente, incluidos casos de error y lectura posterior de los datos guardados en MongoDB Atlas.
-- **Frontend:** interfaz de cursos conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos usan CSS responsive.
-- **Despliegue:** pendiente.
+- **Backend:** CRUD de cursos implementado y desplegado en [Vercel](https://edumanager-tawny.vercel.app/). La API responde en `/api/courses` y los datos se guardan en MongoDB Atlas.
+- **Frontend:** interfaz de cursos desplegada en [Vercel](https://edumanager-um1x.vercel.app/) y conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos usan CSS responsive.
 
 ## Ejecución en local
 
@@ -45,5 +44,6 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 8 | La primera versión de `api.js` repetía la configuración de `fetch` y el tratamiento de respuestas en cada operación, y usaba una URL local alternativa en vez de exigir `VITE_API_URL`. | Al revisar el servicio antes de conectarlo a la página y comprobar cómo cancelar la carga inicial. | Centralicé las peticiones y el manejo de errores en `request`, utilicé la variable de entorno y añadí `signal` opcional a `getCourses`. |
 | 9 | El frontend conservaba Tailwind y su plugin sin utilizarlos, junto con assets y documentación de la plantilla Vite; además, faltaba ignorar `dist` desde la raíz. | Al revisar las dependencias, imports, archivos de plantilla y configuración Git antes del despliegue. | Desinstalé Tailwind y su plugin, quité los restos de plantilla, mantuve los estilos responsive en CSS y añadí `dist` al `.gitignore` raíz. |
 | 10 | `connectDB` solo reutilizaba una conexión ya abierta (`readyState === 1`); peticiones concurrentes durante la conexión inicial podían intentar abrirla de nuevo (`readyState === 2`). | Al revisar el middleware que conecta MongoDB antes de cada petición para Vercel. | Si la conexión está en curso, ahora espera `mongoose.connection.asPromise()` en lugar de llamar otra vez a `mongoose.connect()`. |
+| 11 | La URL configurada en `VITE_API_URL` incluía `/api`, pero el servicio del frontend ya añade ese prefijo; las peticiones acababan en `/api/api/courses` y recibían un 404. | Al probar el frontend desplegado y ver el mensaje `Ruta no encontrada: /api/api/courses`. | Configuré `VITE_API_URL` en Vercel con el dominio base de la API, sin `/api`, y volví a desplegar el frontend. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
