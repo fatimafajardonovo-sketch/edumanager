@@ -4,7 +4,7 @@ Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consulta
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y probado localmente, incluidos casos de error y lectura posterior de los datos guardados en MongoDB Atlas.
-- **Frontend:** proyecto inicializado con Vite y React. El servicio `src/services/api.js` ya tiene las cinco operaciones CRUD y se verificó contra la API local. La pantalla actual sigue siendo la plantilla de Vite; falta conectar el servicio a la interfaz de cursos y añadir los filtros. Tailwind está incluido como dependencia, pero todavía no está activado en Vite.
+- **Frontend:** interfaz de cursos conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos actuales usan CSS responsive; Tailwind está incluido como dependencia, pero no está activado en Vite.
 - **Despliegue:** pendiente.
 
 ## Ejecución en local
@@ -42,5 +42,6 @@ Se ha utilizado Copilot en VS Code como apoyo para revisar y mejorar la document
 | 5 | La ruta de cursos importaba `middlewares/notFound.js`, pero el archivo todavía no existía. | Error *"Cannot find module '../middlewares/notFound'"* al arrancar el backend. | Creé `notFound.js` para responder con un 404 cuando la ruta no existe. |
 | 6 | El archivo `errorHandler.js` estaba vacío, así que Express recibía un manejador indefinido. | Error *"TypeError: argument handler is required"* en `router.use`. | Implementé el middleware de errores y lo exporté para que Express pueda utilizarlo. |
 | 7 | Se ejecutó `npm run dev` desde la raíz, donde no existe un `package.json`. | Error *"ENOENT: Could not read package.json"*. | Ejecuté el comando desde `frontend/`, donde Vite arrancó correctamente. El backend también se inicia desde su propia carpeta. |
+| 8 | La primera versión de `api.js` repetía la configuración de `fetch` y el tratamiento de respuestas en cada operación, y usaba una URL local alternativa en vez de exigir `VITE_API_URL`. | Al revisar el servicio antes de conectarlo a la página y comprobar cómo cancelar la carga inicial. | Centralicé las peticiones y el manejo de errores en `request`, utilicé la variable de entorno y añadí `signal` opcional a `getCourses`. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.

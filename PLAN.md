@@ -58,7 +58,7 @@
 - Backend estructurado en models, controllers y routes para separar responsabilidades.  
 - Gestión de errores centralizada con un middleware y respuestas JSON coherentes.  
 - Un único componente \`CourseForm\` para crear y editar, para no duplicar código.  
-- Tailwind CSS para maquetar rápido y con un diseño limpio.  
+- La interfaz inicial se maquetó con CSS responsive; Tailwind permanece como dependencia sin configurar.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
 ## Historial del proyecto
@@ -67,5 +67,6 @@
 | :---- | :----- |
 | 20/12/2026 | Se definieron el proyecto, la entidad `Course`, sus campos y los endpoints; se crearon los documentos iniciales de trabajo. |
 | 20/12/2026 | Se implementó el backend con conexión a MongoDB Atlas, modelo, CRUD, rutas y middlewares. Se probó el flujo CRUD y los casos de error en local. |
-| 20/12/2026 | Se inicializó el frontend con Vite y React, y se añadió `.env.example`. La interfaz todavía conserva la pantalla inicial de Vite; Tailwind y el CRUD del frontend están pendientes. |
+| 20/12/2026 | Se inicializó el frontend con Vite y React, y se añadió `.env.example`. |
 | 20/12/2026 | Se prepararon las pruebas de API en `backend/requests.http` y `backend/courses.postman.json`. |
+| 20/12/2026 | Se implementó `CoursesPage` con listado, filtros, formulario reutilizable y CRUD conectado a la API. Se añadieron estados de carga/error y cancelación de la carga inicial al desmontar. |
