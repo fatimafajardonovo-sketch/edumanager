@@ -21,8 +21,8 @@ flowchart LR
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y desplegado en [Vercel](https://edumanager-tawny.vercel.app/). La API responde en `/api/courses` y los datos se guardan en MongoDB Atlas.
-- **Frontend desplegado:** interfaz de cursos disponible en [Vercel](https://edumanager-um1x.vercel.app/) y conectada con la API.
-- **Frontend en `develop`:** listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, búsqueda local por título o profesor (sin distinguir mayúsculas ni tildes) y vista de detalle mediante `GET /api/courses/:id`, desde la que se puede pasar directamente al formulario de edición. La carga inicial y la del detalle se cancelan al desmontar sus componentes; ambas muestran sus estados de carga y error. Los estilos usan CSS responsive. El despliegue de estas mejoras no se ha verificado.
+- **Frontend desplegado:** interfaz de cursos disponible en [Vercel](https://edumanager-um1x.vercel.app/), con listado, formulario CRUD, eliminación confirmada y filtros por categoría y nivel.
+- **Mejoras en `develop` pendientes de despliegue y verificación:** búsqueda local por título o profesor (sin distinguir mayúsculas ni tildes) y vista de detalle mediante `GET /api/courses/:id`, desde la que se puede pasar directamente al formulario de edición. La carga inicial y la del detalle se cancelan al desmontar sus componentes; ambas muestran sus estados de carga y error. Los estilos usan CSS responsive.
 
 ## Ejecución en local
 
