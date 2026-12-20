@@ -174,7 +174,8 @@ h2 {
 .course-form input:not([type="checkbox"]),
 .course-form select,
 .course-form textarea,
-.filters select {
+.filters select,
+.filters input {
   width: 100%;
   min-width: 0;
   border: 1px solid #dedadd;
@@ -189,7 +190,8 @@ h2 {
 
 .course-form input:not([type="checkbox"]),
 .course-form select,
-.filters select {
+.filters select,
+.filters input {
   height: 42px;
   padding: 0 11px;
 }
@@ -203,7 +205,8 @@ h2 {
 .course-form input:focus,
 .course-form select:focus,
 .course-form textarea:focus,
-.filters select:focus {
+.filters select:focus,
+.filters input:focus {
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px rgb(180 35 50 / 13%);
 }
@@ -319,6 +322,8 @@ h2 {
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
+  align-items: end;
   gap: 12px;
   margin: 22px 0;
   padding: 16px;
@@ -328,6 +333,11 @@ h2 {
 
 .filters label {
   width: min(190px, 50%);
+}
+
+.filters .filter-search {
+  flex: 1 1 220px;
+  width: auto;
 }
 
 .course-grid {
@@ -571,5 +581,9 @@ h2 {
 
   .filters label {
     width: 100%;
+  }
+
+  .filters .filter-search {
+    grid-column: 1 / -1;
   }
 }
