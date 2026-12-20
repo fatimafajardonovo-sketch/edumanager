@@ -1,6 +1,23 @@
 # edumanager
 Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consultar, editar y eliminar cursos formativos. Desarrollado con apoyo crítico de IA.
 
+## Arquitectura
+
+```mermaid
+flowchart LR
+    usuario["Usuario"]
+    frontend["Frontend<br/>React + Vite<br/>Vercel"]
+    api["API REST<br/>Node.js + Express<br/>Vercel"]
+    modelo["Modelo Course<br/>Mongoose"]
+    atlas[("MongoDB Atlas")]
+
+    usuario --> frontend
+    frontend -->|"fetch · HTTP/JSON · CRUD"| api
+    api -->|"respuesta JSON"| frontend
+    api --> modelo
+    modelo <-->|"lectura y escritura"| atlas
+```
+
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y desplegado en [Vercel](https://edumanager-tawny.vercel.app/). La API responde en `/api/courses` y los datos se guardan en MongoDB Atlas.
@@ -26,9 +43,39 @@ npm run dev
 
 Ejecutar `npm run dev` desde la raíz produce `ENOENT` porque allí no hay un `package.json`. El servidor frontend se inicia correctamente al entrar en `frontend/`.
 
+## Variables de entorno
+
+Cada aplicación tiene su propio archivo `.env`, creado a partir del ejemplo correspondiente. No subas esos archivos reales al repositorio; contienen configuración privada.
+
+En `backend/.env`:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+PORT=3000
+```
+
+`MONGODB_URI` debe contener la URI de conexión de MongoDB Atlas. `PORT` configura el puerto del backend en local; en Vercel, la plataforma gestiona el servidor.
+
+En `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+`VITE_API_URL` es la URL base de la API, sin `/api`, porque el servicio del frontend añade ese prefijo. En Vercel, configúrala en el proyecto frontend con `https://edumanager-tawny.vercel.app` y vuelve a desplegar para que el nuevo valor se incorpore al build.
+
 ## Uso de la IA
 
 Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarrollo. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
+
+### Aportación de la IA y revisión manual
+
+| Parte | Qué propuso o generó la IA | Qué revisé, decidí o cambié manualmente |
+|---|---|---|
+| Planificación y modelo | Propuso la estructura fullstack, los campos de `Course`, los endpoints y las fases del proyecto. | Elegí gestionar cursos, revisé los campos y validaciones, y definí el alcance final en `PLAN.md`. |
+| Backend | Ayudó a generar el modelo Mongoose, las operaciones CRUD, las rutas y los middlewares. | Adapté el código a CommonJS, corregí imports y manejo de errores, preparé la conexión para Vercel y limité los campos aceptados en el `PUT`. |
+| Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas y la estructura de la página. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB y revisé los estilos responsive. |
+| Despliegue y documentación | Ayudó a configurar Vercel y a preparar ejemplos de pruebas y documentación. | Probé la aplicación en producción, detecté y corregí el prefijo `/api` duplicado, comprobé la persistencia y documenté los errores y aprendizajes. |
 
 ### Errores y problemas detectados y correcciones manuales
 
@@ -50,6 +97,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 14 | La actualización usaba la opción `new: true` de Mongoose para devolver el documento actualizado. | Al revisar las opciones de `findByIdAndUpdate` con la versión Mongoose 9 del proyecto. | La sustituí por `returnDocument: "after"`, que expresa explícitamente que se quiere la versión posterior a la actualización. |
 | 15 | `notFound` y `errorHandler` se montaban también dentro del router de cursos, además de estar registrados globalmente. | Al revisar el montaje de las rutas en `course.routes.js` y `index.js`. | Quité las copias del router: Express propaga los errores al manejador global y el 404 global responde a las rutas no encontradas. |
 | 16 | La página conservaba el idioma `en` y el título genérico de la plantilla Vite. | Al revisar los metadatos HTML antes de la entrega. | Configuré `lang="es"` y un título descriptivo: `EduManager | Gestión de cursos`. |
+| 17 | En pantallas estrechas, los textos pequeños y los nombres largos podían dificultar la lectura y desbordar las tarjetas; el botón de cerrar edición tenía un área táctil reducida. | Al revisar los detalles responsive en móvil. | Subí los controles a 16 px y los textos pequeños a 12 px, permití cortar palabras largas, mantuve los datos en una línea y amplié el botón × a 44 px. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
 

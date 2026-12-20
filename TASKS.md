@@ -41,14 +41,15 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Filtro por categoría y nivel.
 
 ## Despliegue
-- ⬜ Desplegar la API en Vercel y configurar las variables de entorno.
-- ⬜ Permitir el acceso desde Vercel en MongoDB Atlas (Network Access).
-- ⬜ Desplegar el frontend en Vercel con `VITE_API_URL` apuntando a la API.
-- ⬜ Probar el CRUD completo en producción.
+- ✅ Desplegar la API en Vercel y configurar las variables de entorno.
+- ✅ Permitir el acceso desde Vercel en MongoDB Atlas (Network Access).
+- ✅ Desplegar el frontend en Vercel con `VITE_API_URL` apuntando a la API.
+- ✅ Probar el CRUD en producción: listado, creación, edición, eliminación y persistencia tras recargar.
 
 ## Documentación
-- ⬜ README: descripción, instalación, URLs de despliegue y diagrama Mermaid.
+- ✅ README: descripción, instalación, URLs de despliegue, uso de IA y reflexión.
+- ✅ Añadir un diagrama Mermaid al README.
 - ✅ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
-- ⬜ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
-- ⬜ Reflexión final sobre el proceso con IA.
+- ✅ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
+- ✅ Añadir la reflexión final sobre el proceso con IA.
 - ✅ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.
