@@ -1,9 +1,13 @@
 # AGENTS.md — Instrucciones para la IA
 
-Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA (asistentes de código) para que trabajen en **Edumanger** de forma coherente.
+Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA (asistentes de código) para que trabajen en **Edumanager** de forma coherente.
 
 ## Proyecto
 **Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia (CRUD completo). Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
+
+## Agentes
+- **Claude:** apoyo para planificar el proyecto, proponer la estructura y generar/revisar partes del código.
+- **GitHub Copilot en VS Code:** autocompletado mientras se escribían componentes y otras partes del código.
 
 ## Stack y convenciones
 - **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
