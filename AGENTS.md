@@ -6,8 +6,25 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 **Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia: CRUD completo, búsqueda local por título o profesor y vista de detalle con acceso directo a la edición. Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
 
 ## Agentes
-- **Claude:** apoyo para planificar el proyecto, proponer la estructura y generar/revisar partes del código.
-- **GitHub Copilot en VS Code:** autocompletado mientras se escribían componentes y otras partes del código.
+
+### Claude
+- **Rol:** planificar el proyecto, proponer la estructura, generar y revisar partes del código y corregir el diseño responsive.
+- **Límites:** trabaja sobre lo definido en `PLAN.md` y pregunta antes de añadir endpoints, campos o librerías.
+- **Cómo se revisa:** se contrasta la propuesta con `PLAN.md` y con la estructura de las PEC anteriores. Así se detectó, por ejemplo, que proponía ES Modules en lugar de CommonJS.
+
+### GitHub Copilot en VS Code
+- **Rol:** autocompletar código y ayudar en cambios concretos, como la colección de Postman, la búsqueda, la vista de detalle y parte de la documentación.
+- **Límites:** cambios pequeños, de una funcionalidad cada vez, que reutilicen los componentes y servicios existentes.
+- **Cómo se revisa:** se lee el cambio antes de aceptarlo y se prueba en el navegador el flujo afectado.
+
+### Revisión común
+1. Leer el diff y comprobar que respeta las convenciones de este archivo.
+2. Probar la API con `requests.http` o Postman, incluidos los casos de error (400 y 404).
+3. Ejecutar `npm run lint` y `npm run build` en `frontend/`.
+4. Probar la pantalla afectada en móvil y escritorio.
+5. Anotar en la tabla de errores de `README.md` lo que hubo que corregir.
+
+Los commits en los que consta la participación de una IA llevan la línea `Co-authored-by`.
 
 ## Stack y convenciones
 - **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
@@ -49,4 +66,5 @@ npm run dev
 - Añade comentarios breves donde el código no sea evidente.
 - Si hay varias formas de hacer algo, propón la más sencilla adecuada al nivel de la asignatura.
 - Todo lo que generes debe poder ejecutarse. El alumno lo revisará y lo probará antes de hacer commit.
+- Escribe los commits en español y con el prefijo que corresponda: `feat:` (funcionalidad), `fix:` (corrección), `docs:` (solo documentación), `style:`, `refactor:`, `test:` o `chore:` (configuración).
 - El entorno de desarrollo es Windows con PowerShell: da siempre comandos compatibles (sin `&&` ni `mkdir -p`).
