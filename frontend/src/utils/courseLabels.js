@@ -12,6 +12,13 @@ const levelLabels = {
   avanzado: "Avanzado",
 };
 
+export function formatPrice(price) {
+  return Number(price ?? 0).toLocaleString("es-ES", {
+    style: "currency",
+    currency: "EUR",
+  });
+}
+
 export function getCategoryLabel(category) {
   return categoryLabels[category] ?? category ?? "Sin categoría";
 }

@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { getCourse } from "../services/api";
-import { getCategoryLabel, getLevelLabel } from "../utils/courseLabels";
+import {
+  formatPrice,
+  getCategoryLabel,
+  getLevelLabel,
+} from "../utils/courseLabels";
 
 function formatDate(value) {
   if (!value) return "Sin fecha";
@@ -136,12 +140,7 @@ function CourseDetail({ courseId, onClose, onEdit }) {
               </div>
               <div>
                 <dt>Precio</dt>
-                <dd>
-                  {Number(course.precio ?? 0).toLocaleString("es-ES", {
-                    style: "currency",
-                    currency: "EUR",
-                  })}
-                </dd>
+                <dd>{formatPrice(course.precio)}</dd>
               </div>
               <div>
                 <dt>Fecha de inicio</dt>

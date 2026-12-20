@@ -52,6 +52,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Fijar el formulario solo cuando cabe entero en la ventana y volver a él al pulsar "Editar"; comprobado a 740×360 y 1280×720.
 - ✅ Evitar que se corten los selects de los filtros en pantallas estrechas.
 - ✅ Usar `100dvh`, limitar el hover a dispositivos con ratón y respetar `prefers-reduced-motion`.
+- ✅ Ampliar a 44 px la zona táctil de "Curso activo" y mostrar el precio con el mismo formato en la tarjeta y el detalle.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.

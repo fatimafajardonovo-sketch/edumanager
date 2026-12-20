@@ -1,4 +1,8 @@
-import { getCategoryLabel, getLevelLabel } from "../utils/courseLabels";
+import {
+  formatPrice,
+  getCategoryLabel,
+  getLevelLabel,
+} from "../utils/courseLabels";
 
 function CourseCard({
   course,
@@ -38,7 +42,7 @@ function CourseCard({
         </div>
         <div>
           <dt>Precio</dt>
-          <dd>{Number(course.precio || 0).toFixed(2)} €</dd>
+          <dd>{formatPrice(course.precio)}</dd>
         </div>
       </dl>
 
