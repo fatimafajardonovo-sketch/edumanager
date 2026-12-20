@@ -19,7 +19,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Configurar CORS.
 
 ## Pruebas de la API
-- ⬜ Archivo `requests.http` con todas las peticiones.
+- ✅ Archivo `requests.http` con todas las peticiones.
 - ⬜ Colección de Postman (`.postman.json`).
 - ⬜ Probar los casos de error (id inexistente, campos obligatorios vacíos).
 

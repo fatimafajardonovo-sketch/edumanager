@@ -1,0 +1,62 @@
+### Pruebas de la API con la extensión REST Client
+### Cambia {{base}} por la URL de Vercel cuando pruebes el despliegue.
+### POST, PUT y DELETE modifican la base de datos configurada.
+### Ejecuta las peticiones de prueba en orden; el flujo elimina el curso creado.
+
+@base = http://localhost:3000
+@courseId = {{createCourse.response.body._id}}
+
+### 1. Comprobar que la API responde
+GET {{base}}/
+
+### 2. Listar todos los cursos
+GET {{base}}/api/courses
+
+### 3. Crear un curso de prueba
+# @name createCourse
+POST {{base}}/api/courses
+Content-Type: application/json
+
+{
+  "titulo": "Curso de prueba REST Client",
+  "descripcion": "Curso temporal creado para probar el CRUD de la API.",
+  "profesor": "Ana López",
+  "categoria": "programacion",
+  "nivel": "basico",
+  "duracionHoras": 20,
+  "precio": 49.99,
+  "fechaInicio": "2027-01-15",
+  "activo": true
+}
+
+### 4. Obtener el curso creado por ID
+GET {{base}}/api/courses/{{courseId}}
+
+### 5. Actualizar el curso creado
+PUT {{base}}/api/courses/{{courseId}}
+Content-Type: application/json
+
+{
+  "nivel": "intermedio",
+  "precio": 59.99
+}
+
+### 6. Eliminar el curso creado
+DELETE {{base}}/api/courses/{{courseId}}
+
+### 7. Comprobar respuesta JSON 404 para un curso inexistente
+GET {{base}}/api/courses/64b000000000000000000000
+
+### 8. Comprobar respuesta JSON 400 para un ObjectId mal formado
+GET {{base}}/api/courses/esto-no-es-un-objectid
+
+### 9. Comprobar respuesta JSON 400 para datos no válidos
+POST {{base}}/api/courses
+Content-Type: application/json
+
+{
+  "titulo": "JS"
+}
+
+### 10. Comprobar respuesta JSON 404 para una ruta desconocida
+GET {{base}}/api/ruta-inexistente
