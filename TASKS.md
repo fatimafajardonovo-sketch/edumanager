@@ -34,12 +34,11 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Usar `VITE_API_URL` desde el servicio del frontend.
 - ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD a la API.
 - ✅ Probar desde el frontend las llamadas CRUD y el manejo de errores de la API local.
-- ⬜ Listado de cursos (GET) con estados de carga y error.
-- ⬜ Componente `CourseCard`.
-- ⬜ Formulario `CourseForm` para crear (POST).
-- ⬜ Reutilizar `CourseForm` para editar (PUT).
-- ⬜ Eliminar con confirmación (DELETE).
-- ⬜ Filtro por categoría y nivel.
+- ✅ Crear `CoursesPage` con listado, estados de carga y error, y cancelación de la petición al desmontar.
+- ✅ Componente `CourseCard`.
+- ✅ Formulario reutilizable `CourseForm` para crear (POST) y editar (PUT).
+- ✅ Eliminar cursos con confirmación (DELETE).
+- ✅ Filtro por categoría y nivel.
 
 ## Despliegue
 - ⬜ Desplegar la API en Vercel y configurar las variables de entorno.
