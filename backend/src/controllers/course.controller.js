@@ -57,7 +57,7 @@ async function updateCourse(req, res, next) {
     }
 
     const course = await Course.findByIdAndUpdate(req.params.id, updateData, {
-      new: true,
+      returnDocument: "after",
       runValidators: true // Comprueba que los datos sean correctos
     });
     if (!course) {
