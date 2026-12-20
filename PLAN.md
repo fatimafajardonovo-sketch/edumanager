@@ -63,6 +63,7 @@
 - La vista de detalle consulta \`GET /api/courses/:id\`, reutiliza las etiquetas de categoría y nivel de las tarjetas y permite abrir directamente la edición.
 - El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
 - Los datos de las tarjetas permiten saltos de línea para evitar truncar nombres largos en pantallas estrechas.
+- Los campos del formulario pasan a una columna en viewports estrechos para mantener legibles los selects.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -88,3 +89,4 @@
 | 20/12/2026 | Se añadieron tres cursos de ejemplo en producción: React y TypeScript para aplicaciones modernas, Italiano básico para viajeros e Ilustración digital con Procreate; se verificaron los textos y sus tildes. |
 | 20/12/2026 | Se verificaron en producción la búsqueda sin tildes, su combinación con los filtros, la limpieza, el detalle con `GET /api/courses/:id` (respuesta 200), las fechas y el paso directo a edición. |
 | 20/12/2026 | Se ajustó y verificó a 905 px el texto de los datos en las tarjetas para mostrar completos los nombres largos del profesor en varias líneas. |
+| 20/12/2026 | Se apilaron los campos del formulario en una columna hasta 950 px para evitar que las opciones de los selects se corten en el panel estrecho. |

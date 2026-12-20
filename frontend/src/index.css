@@ -217,6 +217,12 @@ h2 {
   gap: 14px 12px;
 }
 
+@media (max-width: 950px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .checkbox-field {
   display: flex !important;
   align-items: center;
