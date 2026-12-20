@@ -60,7 +60,8 @@
 - Gestión de errores centralizada con un middleware y respuestas JSON coherentes.  
 - Un único componente \`CourseForm\` para crear y editar, para no duplicar código.  
 - La búsqueda se realiza sobre los cursos ya cargados y no requiere un endpoint nuevo; normaliza mayúsculas y tildes en título y profesor.
-- La vista de detalle consulta \`GET /api/courses/:id\` y reutiliza las etiquetas de categoría y nivel de las tarjetas.
+- La vista de detalle consulta \`GET /api/courses/:id\`, reutiliza las etiquetas de categoría y nivel de las tarjetas y permite abrir directamente la edición.
+- El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -82,3 +83,4 @@
 | 20/12/2026 | Se eliminó el curso de prueba con texto mal codificado y se crearon tres cursos de muestra desde la interfaz de producción; se recargó la página para verificar su persistencia. |
 | 20/12/2026 | Se añadió búsqueda local por título y profesor, insensible a mayúsculas y tildes, combinada con los filtros de categoría y nivel y con una opción para limpiarlos. |
 | 20/12/2026 | Se añadió la vista de detalle en un diálogo responsive con estados de carga y error, usando el endpoint existente `GET /api/courses/:id` y etiquetas compartidas con las tarjetas. |
+| 20/12/2026 | Se añadió desde el detalle el acceso directo al formulario de edición, con cierre del diálogo y desplazamiento hasta el formulario. |

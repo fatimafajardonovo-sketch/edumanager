@@ -12,7 +12,7 @@ function formatDate(value) {
   });
 }
 
-function CourseDetail({ courseId, onClose }) {
+function CourseDetail({ courseId, onClose, onEdit }) {
   const dialogRef = useRef(null);
   const [course, setCourse] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -164,6 +164,22 @@ function CourseDetail({ courseId, onClose }) {
                 </div>
               )}
             </dl>
+            <div className="course-detail-actions">
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={onClose}
+              >
+                Cerrar
+              </button>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={() => onEdit(course)}
+              >
+                Editar curso
+              </button>
+            </div>
           </>
         )}
       </div>
