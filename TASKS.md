@@ -24,6 +24,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Colección de Postman (`courses.postman.json`) con tests automáticos.
 - ✅ Probar el flujo CRUD completo en local (crear, listar, obtener, actualizar y eliminar).
 - ✅ Probar los casos de error (id inexistente, id mal formado, campos obligatorios vacíos, ruta desconocida).
+- ✅ Responder con 400 cuando el JSON de la petición está mal escrito, con su prueba en `requests.http` y Postman.
 - ✅ Comprobar la persistencia en MongoDB Atlas mediante lectura posterior desde la API.
 
 ## Frontend
@@ -51,6 +52,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Fijar el formulario solo cuando cabe entero en la ventana y volver a él al pulsar "Editar"; comprobado a 740×360 y 1280×720.
 - ✅ Evitar que se corten los selects de los filtros en pantallas estrechas.
 - ✅ Usar `100dvh`, limitar el hover a dispositivos con ratón y respetar `prefers-reduced-motion`.
+- ✅ Ampliar a 44 px la zona táctil de "Curso activo" y mostrar el precio con el mismo formato en la tarjeta y el detalle.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.
@@ -68,3 +70,4 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Completar `.gitignore` (`.vercel`, `*.log`, `.DS_Store`) y `.gitattributes`.
 - ✅ Limpiar el formato de PLAN.md y ordenar su historial por hora.
 - ✅ Detallar en AGENTS.md el rol y la revisión de cada agente, y en SKILLS.md los ajustes realizados.
+- ✅ Añadir al README los prompts principales, con enlace a SKILLS.md.

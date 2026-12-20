@@ -247,6 +247,9 @@ h2 {
   display: flex !important;
   align-items: center;
   width: fit-content;
+  /* Zona táctil de 44 px sin aumentar el alto del formulario */
+  min-height: 44px;
+  margin-block: -11px;
   gap: 9px !important;
 }
 
