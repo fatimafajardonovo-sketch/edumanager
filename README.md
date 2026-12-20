@@ -47,6 +47,15 @@ Ejecutar `npm run dev` desde la raíz produce `ENOENT` porque allí no hay un `p
 
 Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarrollo. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
 
+### Aportación de la IA y revisión manual
+
+| Parte | Qué propuso o generó la IA | Qué revisé, decidí o cambié manualmente |
+|---|---|---|
+| Planificación y modelo | Propuso la estructura fullstack, los campos de `Course`, los endpoints y las fases del proyecto. | Elegí gestionar cursos, revisé los campos y validaciones, y definí el alcance final en `PLAN.md`. |
+| Backend | Ayudó a generar el modelo Mongoose, las operaciones CRUD, las rutas y los middlewares. | Adapté el código a CommonJS, corregí imports y manejo de errores, preparé la conexión para Vercel y limité los campos aceptados en el `PUT`. |
+| Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas y la estructura de la página. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB y revisé los estilos responsive. |
+| Despliegue y documentación | Ayudó a configurar Vercel y a preparar ejemplos de pruebas y documentación. | Probé la aplicación en producción, detecté y corregí el prefijo `/api` duplicado, comprobé la persistencia y documenté los errores y aprendizajes. |
+
 ### Errores y problemas detectados y correcciones manuales
 
 | # | Error o problema observado | Cómo se detectó | Corrección |
