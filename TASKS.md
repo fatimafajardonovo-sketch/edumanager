@@ -46,6 +46,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Pasar desde el detalle al formulario de edición del curso seleccionado.
 - ✅ Verificado en producción: búsqueda sin tildes y filtros combinados; detalle mediante `GET /api/courses/:id` con fechas, cierre y paso a edición.
 - ✅ Mostrar completos los datos de las tarjetas; verificado a 905 px con nombres largos del profesor en varias líneas.
+- ✅ Apilar los campos del formulario en una columna hasta 950 px para evitar que los selects se corten en el panel estrecho.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.
