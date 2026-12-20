@@ -1,5 +1,5 @@
 # edumanager
-Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consultar, editar y eliminar cursos formativos. Desarrollado con apoyo crítico de IA.
+Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, buscar, consultar, editar y eliminar cursos formativos. Desarrollado con apoyo crítico de IA.
 
 ## Arquitectura
 
@@ -12,7 +12,7 @@ flowchart LR
     atlas[("MongoDB Atlas")]
 
     usuario --> frontend
-    frontend -->|"fetch · HTTP/JSON · CRUD"| api
+    frontend -->|"fetch · HTTP/JSON · CRUD + detalle"| api
     api -->|"respuesta JSON"| frontend
     api --> modelo
     modelo <-->|"lectura y escritura"| atlas
@@ -21,7 +21,8 @@ flowchart LR
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y desplegado en [Vercel](https://edumanager-tawny.vercel.app/). La API responde en `/api/courses` y los datos se guardan en MongoDB Atlas.
-- **Frontend:** interfaz de cursos desplegada en [Vercel](https://edumanager-um1x.vercel.app/) y conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos usan CSS responsive.
+- **Frontend desplegado:** interfaz de cursos disponible en [Vercel](https://edumanager-um1x.vercel.app/) y conectada con la API.
+- **Frontend en `develop`:** listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, búsqueda local por título o profesor (sin distinguir mayúsculas ni tildes) y vista de detalle mediante `GET /api/courses/:id`. La carga inicial y la del detalle se cancelan al desmontar sus componentes; ambas muestran sus estados de carga y error. Los estilos usan CSS responsive. El despliegue de estas dos mejoras no se ha verificado.
 
 ## Ejecución en local
 
@@ -74,7 +75,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 |---|---|---|
 | Planificación y modelo | Propuso la estructura fullstack, los campos de `Course`, los endpoints y las fases del proyecto. | Elegí gestionar cursos, revisé los campos y validaciones, y definí el alcance final en `PLAN.md`. |
 | Backend | Ayudó a generar el modelo Mongoose, las operaciones CRUD, las rutas y los middlewares. | Adapté el código a CommonJS, corregí imports y manejo de errores, preparé la conexión para Vercel y limité los campos aceptados en el `PUT`. |
-| Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas y la estructura de la página. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB y revisé los estilos responsive. |
+| Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas, los filtros, la búsqueda y la vista de detalle. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB, añadí búsqueda local insensible a mayúsculas y tildes, y verifiqué el detalle con el endpoint existente. |
 | Despliegue y documentación | Ayudó a configurar Vercel y a preparar ejemplos de pruebas y documentación. | Probé la aplicación en producción, detecté y corregí el prefijo `/api` duplicado, comprobé la persistencia y documenté los errores y aprendizajes. |
 
 ### Errores y problemas detectados y correcciones manuales
@@ -108,5 +109,7 @@ La IA me ayudó a avanzar más rápido al proponer la estructura inicial, el CRU
 Uno de los errores más claros apareció al desplegar el frontend: se configuró `VITE_API_URL` con el sufijo `/api`, pero el servicio ya lo añadía, por lo que las peticiones terminaban en `/api/api/courses`. Lo detecté al probar la web publicada y lo corregí usando como valor la URL base del backend. También adapté propuestas al uso de CommonJS de la asignatura y retiré Tailwind, que ya no se utilizaba.
 
 Lo que más me costó controlar fue la configuración entre frontend, backend, variables de entorno y Vercel. Al revisar y probar el código entendí mejor cómo se construyen las URLs de la API, cómo se comparte la conexión de MongoDB en el backend desplegado y por qué hay que volver a compilar el frontend después de cambiar sus variables de entorno.
+
+En las últimas mejoras añadí búsqueda local sin distinción de mayúsculas ni tildes y una vista de detalle que aprovecha el endpoint existente. La búsqueda y el diálogo se probaron en el navegador con respuestas simuladas de la API; también pasaron el lint y la compilación del frontend.
 
 Volvería a usar IA como apoyo para explorar soluciones y acelerar tareas repetitivas, pero no para aceptar el código sin revisarlo. Las pruebas locales y de producción fueron necesarias para encontrar errores que no eran evidentes leyendo solo las propuestas.

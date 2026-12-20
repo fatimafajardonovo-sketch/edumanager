@@ -3,7 +3,7 @@
 Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA (asistentes de código) para que trabajen en **Edumanager** de forma coherente.
 
 ## Proyecto
-**Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia (CRUD completo). Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
+**Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia: CRUD completo, búsqueda local por título o profesor y vista de detalle. Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
 
 ## Agentes
 - **Claude:** apoyo para planificar el proyecto, proponer la estructura y generar/revisar partes del código.
@@ -13,7 +13,7 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 - **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
 - **Frontend:** React (Vite), CSS responsive y `fetch` para las peticiones.
 - **Estructura del backend:** `config/`, `models/`, `controllers/`, `routes/` y `middlewares/`.
-- **Estructura del frontend:** `services/` (llamadas a la API), `components/` (componentes reutilizables), `pages/` (pantallas) y `App.jsx`.
+- **Estructura del frontend:** `services/` (llamadas a la API), `components/` (componentes reutilizables), `pages/` (pantallas), `utils/` (etiquetas compartidas) y `App.jsx`.
 - **Nomenclatura:**
   - Variables y funciones en `camelCase`.
   - Componentes en `PascalCase`.
