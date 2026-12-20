@@ -31,8 +31,9 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Comprobar el arranque del servidor Vite en local.
 - ⬜ Configurar Tailwind CSS en Vite.
 - ✅ Crear `frontend/.env.example` con `VITE_API_URL`.
-- ⬜ Usar `VITE_API_URL` desde el servicio del frontend.
-- ⬜ Servicio `api/courses.js` con las llamadas a la API.
+- ✅ Usar `VITE_API_URL` desde el servicio del frontend.
+- ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD a la API.
+- ✅ Probar desde el frontend las llamadas CRUD y el manejo de errores de la API local.
 - ⬜ Listado de cursos (GET) con estados de carga y error.
 - ⬜ Componente `CourseCard`.
 - ⬜ Formulario `CourseForm` para crear (POST).
