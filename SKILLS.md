@@ -4,7 +4,7 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
 
 ## Herramientas de IA utilizadas
 - **Claude**: planificación, estructura del proyecto y generación de código.
-- **GitHub Copilot** (en VS Code): autocompletado mientras escribía código.
+- **GitHub Copilot** (en VS Code): autocompletado y ayuda en cambios concretos, como la búsqueda y la vista de detalle.
 
 ## Prompts principales
 
@@ -46,6 +46,21 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
 - **Revisión de código**
   > "Revisa este controlador y dime si hay errores, casos no controlados o mejoras de buenas prácticas: [pego el código]."
 
+## Ajustes
+
+Cambios concretos que hubo que hacer sobre lo que propuso la IA. El detalle de cada error está en la tabla del `README.md`.
+
+| Qué propuso la IA | Ajuste realizado | Motivo |
+|---|---|---|
+| ES Modules (`import`/`export`) en el backend. | Se pasó a CommonJS y se añadió la regla a `AGENTS.md`. | Es la convención de la asignatura. |
+| `api.js` con la configuración de `fetch` repetida y una URL local alternativa. | Se centralizó en `request` y se exigió `VITE_API_URL`. | Evitar duplicar código y URLs escritas a mano. |
+| `findByIdAndUpdate` con `new: true`. | Se cambió por `returnDocument: "after"`. | Es más explícito con Mongoose 9. |
+| Formulario que enviaba el curso completo en el `PUT`. | Solo se envían los campos editables y el controlador los filtra. | No modificar `_id`, `__v` ni las marcas de tiempo. |
+| Fecha vacía enviada como `undefined` al editar. | Se envía `null`. | JSON omitía el campo y no se borraba la fecha. |
+| Tailwind en la configuración inicial. | Se desinstaló y se usó CSS propio. | No se estaba utilizando. |
+| Datos de las tarjetas en una sola línea. | Se permitieron varias líneas. | Se cortaban los nombres largos del profesor. |
+| Formulario siempre fijo (sticky). | Solo se fija si cabe entero en la ventana. | Ocultaba el botón de guardar en pantallas bajas. |
+
 ## Técnicas
 - Dar contexto primero: pegar el contenido de `AGENTS.md` y del modelo de `PLAN.md` al empezar cada conversación.
 - Pedir el código por partes pequeñas (modelo → controlador → rutas → frontend) y revisar cada parte antes de integrarla.
@@ -58,4 +73,4 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
 - Decidir la idea, el modelo de datos final y la estructura del proyecto.
 - Revisar la seguridad: que `.env` no se suba y que no haya claves en el código.
 - Probar la app de extremo a extremo y comprobar que funciona de verdad.
-- Hacer los commits y escribir la reflexión final.
+- Decidir qué cambios se publican y escribir la reflexión final. Algunos commits los creó la IA a petición mía y lo indican con `Co-authored-by`.
