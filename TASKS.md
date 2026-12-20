@@ -20,8 +20,8 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 
 ## Pruebas de la API
 - ✅ Archivo `requests.http` con todas las peticiones.
-- ⬜ Colección de Postman (`.postman.json`).
-- ⬜ Probar los casos de error (id inexistente, campos obligatorios vacíos).
+- ✅ Colección de Postman (`.postman.json`).
+- ✅ Probar los casos de error (id inexistente, campos obligatorios vacíos).
 
 ## Frontend
 - ⬜ Proyecto React (Vite) con Tailwind CSS.
