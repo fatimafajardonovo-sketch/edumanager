@@ -62,6 +62,7 @@
 - La búsqueda se realiza sobre los cursos ya cargados y no requiere un endpoint nuevo; normaliza mayúsculas y tildes en título y profesor.
 - La vista de detalle consulta \`GET /api/courses/:id\`, reutiliza las etiquetas de categoría y nivel de las tarjetas y permite abrir directamente la edición.
 - El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
+- Los datos de las tarjetas permiten saltos de línea para evitar truncar nombres largos en pantallas estrechas.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -86,3 +87,4 @@
 | 20/12/2026 | Se añadió desde el detalle el acceso directo al formulario de edición, con cierre del diálogo y desplazamiento hasta el formulario. |
 | 20/12/2026 | Se añadieron tres cursos de ejemplo en producción: React y TypeScript para aplicaciones modernas, Italiano básico para viajeros e Ilustración digital con Procreate; se verificaron los textos y sus tildes. |
 | 20/12/2026 | Se verificaron en producción la búsqueda sin tildes, su combinación con los filtros, la limpieza, el detalle con `GET /api/courses/:id` (respuesta 200), las fechas y el paso directo a edición. |
+| 20/12/2026 | Se ajustó y verificó a 905 px el texto de los datos en las tarjetas para mostrar completos los nombres largos del profesor en varias líneas. |
