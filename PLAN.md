@@ -10,7 +10,7 @@
 - CRUD completo desde la interfaz: crear, listar, ver el detalle, editar y eliminar cursos.  
 - Filtro sencillo por categoría y nivel en el listado.  
 - Backend con Node.js, Express y MongoDB Atlas (Mongoose).  
-- Frontend con React (Vite) y Tailwind CSS.  
+- Frontend con React (Vite) y CSS responsive.
 - Despliegue del frontend y de la API en Vercel.
 
 ## Modelo de datos (Course)
@@ -58,7 +58,7 @@
 - Backend estructurado en models, controllers y routes para separar responsabilidades.  
 - Gestión de errores centralizada con un middleware y respuestas JSON coherentes.  
 - Un único componente \`CourseForm\` para crear y editar, para no duplicar código.  
-- La interfaz inicial se maquetó con CSS responsive; Tailwind permanece como dependencia sin configurar.
+- La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
 ## Historial del proyecto
@@ -70,3 +70,4 @@
 | 20/12/2026 | Se inicializó el frontend con Vite y React, y se añadió `.env.example`. |
 | 20/12/2026 | Se prepararon las pruebas de API en `backend/requests.http` y `backend/courses.postman.json`. |
 | 20/12/2026 | Se implementó `CoursesPage` con listado, filtros, formulario reutilizable y CRUD conectado a la API. Se añadieron estados de carga/error y cancelación de la carga inicial al desmontar. |
+| 20/12/2026 | Se retiraron las dependencias y restos de la plantilla Vite no utilizados; la interfaz conserva estilos responsive propios. |

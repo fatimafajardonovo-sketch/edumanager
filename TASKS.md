@@ -29,7 +29,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 ## Frontend
 - ✅ Inicializar proyecto React con Vite.
 - ✅ Comprobar el arranque del servidor Vite en local.
-- ⬜ Configurar Tailwind CSS en Vite.
+- ✅ Estilos responsive con CSS, sin dependencias de Tailwind.
 - ✅ Crear `frontend/.env.example` con `VITE_API_URL`.
 - ✅ Usar `VITE_API_URL` desde el servicio del frontend.
 - ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD a la API.
