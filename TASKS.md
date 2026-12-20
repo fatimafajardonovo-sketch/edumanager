@@ -44,7 +44,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Vista de detalle por curso con `GET /api/courses/:id`, estados de carga/error y diseño responsive.
 - ✅ Reutilizar las etiquetas de categoría y nivel entre las tarjetas y el detalle.
 - ✅ Pasar desde el detalle al formulario de edición del curso seleccionado.
-- ✅ Verificar en navegador la búsqueda sin tildes, la apertura/cierre del detalle y el paso a edición con respuestas simuladas de la API.
+- ✅ Verificado en producción: búsqueda sin tildes y filtros combinados; detalle mediante `GET /api/courses/:id` con fechas, cierre y paso a edición.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.
