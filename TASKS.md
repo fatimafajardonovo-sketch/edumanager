@@ -1,0 +1,54 @@
+# TASKS.md — Seguimiento de tareas EduManager
+
+Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
+
+## Planificación
+- ✅ Definir la idea, el nombre y la descripción del proyecto.
+- ✅ Definir el modelo de datos `Course` y los endpoints.
+- ✅ Crear PLAN.md, AGENTS.md y SKILLS.md.
+- ✅ Crear TASKS.md y el repositorio en GitHub (primer commit).
+
+## Backend
+- ✅ Inicializar el proyecto Express (`npm init`, dependencias, `nodemon`).
+- ✅ Configurar `.env` y `.env.example` (`MONGODB_URI`, `PORT`).
+- ✅ Conexión a MongoDB Atlas (`config/db.js`).
+- ✅ Modelo `Course` con Mongoose y sus validaciones.
+- ✅ Controlador con el CRUD completo (`getCourses`, `getCourse`, `createCourse`, `updateCourse`, `deleteCourse`).
+- ✅ Rutas `/api/courses`.
+- ✅ Middlewares `notFound` (404) y `errorHandler` (400/500).
+- ✅ Configurar CORS.
+- ✅ Adaptar el código a CommonJS, la convención de la asignatura.
+
+## Pruebas de la API
+- ✅ Archivo `requests.http` con todas las peticiones.
+- ✅ Colección de Postman (`courses.postman.json`) con tests automáticos.
+- ✅ Probar el flujo CRUD completo en local (crear, listar, obtener, actualizar y eliminar).
+- ✅ Probar los casos de error (id inexistente, id mal formado, campos obligatorios vacíos, ruta desconocida).
+- ✅ Comprobar la persistencia en MongoDB Atlas mediante lectura posterior desde la API.
+
+## Frontend
+- ✅ Inicializar proyecto React con Vite.
+- ✅ Comprobar el arranque del servidor Vite en local.
+- ✅ Estilos responsive con CSS, sin dependencias de Tailwind.
+- ✅ Crear `frontend/.env.example` con `VITE_API_URL`.
+- ✅ Usar `VITE_API_URL` desde el servicio del frontend.
+- ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD a la API.
+- ✅ Probar desde el frontend las llamadas CRUD y el manejo de errores de la API local.
+- ✅ Crear `CoursesPage` con listado, estados de carga y error, y cancelación de la petición al desmontar.
+- ✅ Componente `CourseCard`.
+- ✅ Formulario reutilizable `CourseForm` para crear (POST) y editar (PUT).
+- ✅ Eliminar cursos con confirmación (DELETE).
+- ✅ Filtro por categoría y nivel.
+
+## Despliegue
+- ⬜ Desplegar la API en Vercel y configurar las variables de entorno.
+- ⬜ Permitir el acceso desde Vercel en MongoDB Atlas (Network Access).
+- ⬜ Desplegar el frontend en Vercel con `VITE_API_URL` apuntando a la API.
+- ⬜ Probar el CRUD completo en producción.
+
+## Documentación
+- ⬜ README: descripción, instalación, URLs de despliegue y diagrama Mermaid.
+- ✅ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
+- ⬜ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
+- ⬜ Reflexión final sobre el proceso con IA.
+- ⬜ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.

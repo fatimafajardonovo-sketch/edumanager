@@ -1,0 +1,288 @@
+{
+  "info": {
+    "_postman_id": "d6fb8b8b-bfdc-42d7-a28e-bf6edeb706fd",
+    "name": "EduManager - API de cursos",
+    "description": "Pruebas del CRUD de cursos. Ejecutar las peticiones en orden; el curso creado se elimina durante el flujo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Comprobar que la API responde",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Listar todos los cursos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('La respuesta es una lista JSON', function () {",
+              "  pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Crear un curso de prueba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Curso de prueba Postman\",\n  \"descripcion\": \"Curso temporal creado para probar el CRUD de la API.\",\n  \"profesor\": \"Ana López\",\n  \"categoria\": \"programacion\",\n  \"nivel\": \"basico\",\n  \"duracionHoras\": 20,\n  \"precio\": 49.99,\n  \"fechaInicio\": \"2027-01-15\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "const course = pm.response.json();",
+              "pm.collectionVariables.set('courseId', course._id);",
+              "pm.test('La API devuelve el ID del curso', function () {",
+              "  pm.expect(course._id).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Obtener el curso creado por ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/courses/{{courseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Actualizar el curso creado",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nivel\": \"intermedio\",\n  \"precio\": 59.99\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base}}/api/courses/{{courseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "const course = pm.response.json();",
+              "pm.test('Los cambios se guardaron', function () {",
+              "  pm.expect(course.nivel).to.eql('intermedio');",
+              "  pm.expect(course.precio).to.eql(59.99);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Eliminar el curso creado",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base}}/api/courses/{{courseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Comprobar que el curso eliminado devuelve 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/courses/{{courseId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "});",
+              "pm.collectionVariables.unset('courseId');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Comprobar respuesta 400 para un ObjectId mal formado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/courses/esto-no-es-un-objectid"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Comprobar respuesta 400 para datos no válidos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"JS\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Comprobar respuesta 404 para una ruta desconocida",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base}}/api/ruta-inexistente"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () {",
+              "  pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
