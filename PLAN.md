@@ -62,6 +62,9 @@
 - La búsqueda se realiza sobre los cursos ya cargados y no requiere un endpoint nuevo; normaliza mayúsculas y tildes en título y profesor.
 - La vista de detalle consulta \`GET /api/courses/:id\`, reutiliza las etiquetas de categoría y nivel de las tarjetas y permite abrir directamente la edición.
 - El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
+- Los datos de las tarjetas permiten saltos de línea para evitar truncar nombres largos en pantallas estrechas.
+- Los campos del formulario pasan a una columna en viewports estrechos para mantener legibles los selects.
+- El formulario solo queda fijo (sticky) si la ventana tiene altura suficiente para mostrarlo completo; en el resto se desplaza con la página.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -84,3 +87,11 @@
 | 20/12/2026 | Se añadió búsqueda local por título y profesor, insensible a mayúsculas y tildes, combinada con los filtros de categoría y nivel y con una opción para limpiarlos. |
 | 20/12/2026 | Se añadió la vista de detalle en un diálogo responsive con estados de carga y error, usando el endpoint existente `GET /api/courses/:id` y etiquetas compartidas con las tarjetas. |
 | 20/12/2026 | Se añadió desde el detalle el acceso directo al formulario de edición, con cierre del diálogo y desplazamiento hasta el formulario. |
+| 20/12/2026 | Se añadieron tres cursos de ejemplo en producción: React y TypeScript para aplicaciones modernas, Italiano básico para viajeros e Ilustración digital con Procreate; se verificaron los textos y sus tildes. |
+| 20/12/2026 | Se verificaron en producción la búsqueda sin tildes, su combinación con los filtros, la limpieza, el detalle con `GET /api/courses/:id` (respuesta 200), las fechas y el paso directo a edición. |
+| 20/12/2026 | Se ajustó y verificó a 905 px el texto de los datos en las tarjetas para mostrar completos los nombres largos del profesor en varias líneas. |
+| 20/12/2026 | Se apilaron los campos del formulario en una columna hasta 950 px para evitar que las opciones de los selects se corten en el panel estrecho. |
+| 20/12/2026 | Se ampliaron los botones y los campos a 44 px de alto y se evitó que "Ver detalle" se parta en dos líneas; si no caben, los botones de la tarjeta pasan a otra fila. Comprobado entre 320 y 1440 px con una API simulada. |
+| 20/12/2026 | Se limitó el formulario fijo (sticky) a las ventanas en las que cabe entero, para no dejar el botón de guardar fuera de la pantalla en móvil horizontal ni a 1280×720. Al pulsar "Editar", la página vuelve al formulario si ha quedado por encima de la vista. |
+| 20/12/2026 | Se dio un ancho mínimo a los selects de los filtros en pantallas estrechas para que "Programación" se lea completo. |
+| 20/12/2026 | Se usó `100dvh` con `100vh` como alternativa, se limitó el hover de los botones a dispositivos con ratón y se respetó `prefers-reduced-motion`. |

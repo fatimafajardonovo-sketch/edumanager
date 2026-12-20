@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import CourseCard from "../components/CourseCard";
 import CourseDetail from "../components/CourseDetail";
 import CourseForm from "../components/CourseForm";
@@ -29,6 +29,7 @@ function CoursesPage() {
   const [categoryFilter, setCategoryFilter] = useState("todas");
   const [levelFilter, setLevelFilter] = useState("todos");
   const [searchTerm, setSearchTerm] = useState("");
+  const formPanelRef = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -122,12 +123,17 @@ function CoursesPage() {
   function startEditing(course) {
     setFormError("");
     setEditingCourse(course);
+
+    // Si el formulario ha quedado por encima de la pantalla, vuelve a él
+    const formPanel = formPanelRef.current;
+    if (formPanel.getBoundingClientRect().top < 0) {
+      formPanel.scrollIntoView();
+    }
   }
 
   function editFromDetail(course) {
     setDetailCourseId(null);
     startEditing(course);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function cancelEditing() {
@@ -168,7 +174,7 @@ function CoursesPage() {
       )}
 
       <section className="page-layout" aria-label="Gestión de cursos">
-        <aside className="form-panel">
+        <aside className="form-panel" ref={formPanelRef}>
           <CourseForm
             key={editingCourse?._id || "new-course"}
             course={editingCourse}
