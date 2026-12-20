@@ -64,6 +64,7 @@
 - El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
 - Los datos de las tarjetas permiten saltos de línea para evitar truncar nombres largos en pantallas estrechas.
 - Los campos del formulario pasan a una columna en viewports estrechos para mantener legibles los selects.
+- El formulario solo queda fijo (sticky) si la ventana tiene altura suficiente para mostrarlo completo; en el resto se desplaza con la página.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -91,3 +92,4 @@
 | 20/12/2026 | Se ajustó y verificó a 905 px el texto de los datos en las tarjetas para mostrar completos los nombres largos del profesor en varias líneas. |
 | 20/12/2026 | Se apilaron los campos del formulario en una columna hasta 950 px para evitar que las opciones de los selects se corten en el panel estrecho. |
 | 20/12/2026 | Se ampliaron los botones y los campos a 44 px de alto y se evitó que "Ver detalle" se parta en dos líneas; si no caben, los botones de la tarjeta pasan a otra fila. Comprobado entre 320 y 1440 px con una API simulada. |
+| 20/12/2026 | Se limitó el formulario fijo (sticky) a las ventanas en las que cabe entero, para no dejar el botón de guardar fuera de la pantalla en móvil horizontal ni a 1280×720. Al pulsar "Editar", la página vuelve al formulario si ha quedado por encima de la vista. |
