@@ -71,3 +71,6 @@
 | 20/12/2026 | Se prepararon las pruebas de API en `backend/requests.http` y `backend/courses.postman.json`. |
 | 20/12/2026 | Se implementó `CoursesPage` con listado, filtros, formulario reutilizable y CRUD conectado a la API. Se añadieron estados de carga/error y cancelación de la carga inicial al desmontar. |
 | 20/12/2026 | Se retiraron las dependencias y restos de la plantilla Vite no utilizados; la interfaz conserva estilos responsive propios. |
+| 20/12/2026 | Se preparó el backend para Vercel, reutilizando la conexión de MongoDB cuando ya está abierta o en curso, y se desplegaron la API y el frontend. |
+| 20/12/2026 | Al probar producción se detectó que `VITE_API_URL` incluía `/api` aunque el servicio ya añadía ese prefijo. Se corrigió la variable, se verificó la carga del catálogo y se documentó el error en `README.md`. |
+| 20/12/2026 | Se actualizó el diseño con una paleta roja y neutra, foco visible para teclado y ajustes de filtros en móvil; se comprobaron varios anchos de pantalla sin desbordamiento horizontal. |

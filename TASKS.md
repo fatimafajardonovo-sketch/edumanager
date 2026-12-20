@@ -51,4 +51,4 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
 - ⬜ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
 - ⬜ Reflexión final sobre el proceso con IA.
-- ⬜ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.
+- ✅ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.
