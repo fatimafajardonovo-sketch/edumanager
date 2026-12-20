@@ -74,3 +74,6 @@
 | 20/12/2026 | Se preparó el backend para Vercel, reutilizando la conexión de MongoDB cuando ya está abierta o en curso, y se desplegaron la API y el frontend. |
 | 20/12/2026 | Al probar producción se detectó que `VITE_API_URL` incluía `/api` aunque el servicio ya añadía ese prefijo. Se corrigió la variable, se verificó la carga del catálogo y se documentó el error en `README.md`. |
 | 20/12/2026 | Se actualizó el diseño con una paleta roja y neutra, foco visible para teclado y ajustes de filtros en móvil; se comprobaron varios anchos de pantalla sin desbordamiento horizontal. |
+| 20/12/2026 | Se corrigió la edición de la fecha opcional, se limitaron los campos actualizables para excluir metadatos de MongoDB, se sustituyó `new: true` por `returnDocument: "after"` y se centralizaron los middlewares 404/500. |
+| 20/12/2026 | Se mejoró la legibilidad responsive: controles de 16 px, textos pequeños de al menos 12 px, ajuste de palabras largas, datos en una línea y botón de cierre con área táctil de 44 px. También se establecieron `lang="es"` y el título de la página. |
+| 20/12/2026 | Se eliminó el curso de prueba con texto mal codificado y se crearon tres cursos de muestra desde la interfaz de producción; se recargó la página para verificar su persistencia. |
