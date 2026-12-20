@@ -15,12 +15,17 @@ const emptyCourse = {
 function CourseForm({ course, isSaving, error, onSubmit, onCancel }) {
   const [form, setForm] = useState(() => ({
     ...emptyCourse,
-    ...course,
+    titulo: course?.titulo ?? emptyCourse.titulo,
+    descripcion: course?.descripcion ?? emptyCourse.descripcion,
+    profesor: course?.profesor ?? emptyCourse.profesor,
+    categoria: course?.categoria ?? emptyCourse.categoria,
+    nivel: course?.nivel ?? emptyCourse.nivel,
     duracionHoras: course?.duracionHoras ?? "",
     precio: course?.precio ?? "0",
     fechaInicio: course?.fechaInicio
       ? new Date(course.fechaInicio).toISOString().slice(0, 10)
-      : "",
+      : emptyCourse.fechaInicio,
+    activo: course?.activo ?? emptyCourse.activo,
   }));
 
   function handleChange(event) {
@@ -37,7 +42,7 @@ function CourseForm({ course, isSaving, error, onSubmit, onCancel }) {
       ...form,
       duracionHoras: Number(form.duracionHoras),
       precio: Number(form.precio),
-      fechaInicio: form.fechaInicio || undefined,
+      fechaInicio: form.fechaInicio || (course ? null : undefined),
     });
   }
 
