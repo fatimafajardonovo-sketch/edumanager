@@ -36,6 +36,9 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
 - **Vista de detalle**
   > "Añade una vista de detalle de curso en un diálogo responsive. Al abrirla, consulta GET /api/courses/:id con getCourse, muestra estados de carga y error, permite cerrar con teclado y reutiliza las etiquetas de categoría y nivel de las tarjetas. Añade una acción para cerrar el detalle, cargar ese curso en el formulario de edición y desplazarse hasta el formulario."
 
+- **Revisión responsive**
+  > "Corrige poco a poco estos problemas responsive, con un commit en español por cambio y actualizando los .md: nombres y selects cortados, formulario sticky que oculta el botón de guardar a 740×360, botones de menos de 44 px, 100vh en vez de 100dvh, hover pegado en móvil y falta de prefers-reduced-motion."
+
 - **Resolver errores**
   > "Tengo este error al llamar a la API desde React: [pego el error]. Explícame la causa y cómo solucionarlo."
   > "Al desplegar el backend en Vercel me da este error: [pego el error]. ¿Qué tengo que configurar?"
