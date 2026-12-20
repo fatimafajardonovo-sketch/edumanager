@@ -192,7 +192,7 @@ h2 {
 .course-form select,
 .filters select,
 .filters input {
-  height: 42px;
+  height: 44px;
   padding: 0 11px;
 }
 
@@ -249,7 +249,7 @@ h2 {
 }
 
 .button {
-  min-height: 40px;
+  min-height: 44px;
   padding: 9px 14px;
   border: 1px solid transparent;
   border-radius: 10px;
@@ -454,8 +454,10 @@ h2 {
   border-top: 1px solid #efebed;
 }
 
+/* Sin partir el texto: si no caben en una fila, los botones pasan a la siguiente */
 .course-actions .button {
-  flex: 1;
+  flex: 1 1 auto;
+  white-space: nowrap;
 }
 
 .course-detail-dialog {
