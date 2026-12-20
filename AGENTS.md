@@ -24,8 +24,6 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 4. Probar la pantalla afectada en móvil y escritorio.
 5. Anotar en la tabla de errores de `README.md` lo que hubo que corregir.
 
-Los commits en los que consta la participación de una IA llevan la línea `Co-authored-by`.
-
 ## Stack y convenciones
 - **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
 - **Frontend:** React (Vite), CSS responsive y `fetch` para las peticiones.
@@ -67,4 +65,5 @@ npm run dev
 - Si hay varias formas de hacer algo, propón la más sencilla adecuada al nivel de la asignatura.
 - Todo lo que generes debe poder ejecutarse. El alumno lo revisará y lo probará antes de hacer commit.
 - Escribe los commits en español y con el prefijo que corresponda: `feat:` (funcionalidad), `fix:` (corrección), `docs:` (solo documentación), `style:`, `refactor:`, `test:` o `chore:` (configuración).
+- No añadas líneas `Co-authored-by` ni otras firmas de la IA en los commits; su uso se documenta en `README.md`.
 - El entorno de desarrollo es Windows con PowerShell: da siempre comandos compatibles (sin `&&` ni `mkdir -p`).

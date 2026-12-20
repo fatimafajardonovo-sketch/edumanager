@@ -73,4 +73,4 @@ Cambios concretos que hubo que hacer sobre lo que propuso la IA. El detalle de c
 - Decidir la idea, el modelo de datos final y la estructura del proyecto.
 - Revisar la seguridad: que `.env` no se suba y que no haya claves en el código.
 - Probar la app de extremo a extremo y comprobar que funciona de verdad.
-- Decidir qué cambios se publican y escribir la reflexión final. Algunos commits los creó la IA a petición mía y lo indican con `Co-authored-by`.
+- Decidir qué cambios se publican y escribir la reflexión final.
