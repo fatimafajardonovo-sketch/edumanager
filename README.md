@@ -49,6 +49,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 13 | El formulario reutilizaba el objeto completo del curso y podía incluir `_id`, `__v` y marcas de tiempo en el `PUT`. | Al revisar el estado inicial del formulario y los campos enviados por el cliente. | El formulario ahora copia solo los campos editables y el controlador aplica una lista permitida antes de actualizar. |
 | 14 | La actualización usaba la opción `new: true` de Mongoose para devolver el documento actualizado. | Al revisar las opciones de `findByIdAndUpdate` con la versión Mongoose 9 del proyecto. | La sustituí por `returnDocument: "after"`, que expresa explícitamente que se quiere la versión posterior a la actualización. |
 | 15 | `notFound` y `errorHandler` se montaban también dentro del router de cursos, además de estar registrados globalmente. | Al revisar el montaje de las rutas en `course.routes.js` y `index.js`. | Quité las copias del router: Express propaga los errores al manejador global y el 404 global responde a las rutas no encontradas. |
+| 16 | La página conservaba el idioma `en` y el título genérico de la plantilla Vite. | Al revisar los metadatos HTML antes de la entrega. | Configuré `lang="es"` y un título descriptivo: `EduManager | Gestión de cursos`. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
 
