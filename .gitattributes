@@ -1,1 +1,17 @@
+# Normaliza los finales de línea: LF en el repositorio
 * text=auto
+
+# Archivos de texto del proyecto
+*.js text
+*.jsx text
+*.css text
+*.html text
+*.json text
+*.md text
+*.svg text
+
+# Archivos binarios: Git no debe modificarlos
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary

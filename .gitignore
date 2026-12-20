@@ -1,3 +1,17 @@
+# Dependencias y compilación
 node_modules
-.env
 dist
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel
+
+# Logs
+*.log
+
+# Sistema operativo
+.DS_Store
