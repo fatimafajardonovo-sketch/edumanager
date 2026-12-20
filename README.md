@@ -4,7 +4,7 @@ Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consulta
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y probado localmente, incluidos casos de error y lectura posterior de los datos guardados en MongoDB Atlas.
-- **Frontend:** interfaz de cursos conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos actuales usan CSS responsive; Tailwind está incluido como dependencia, pero no está activado en Vite.
+- **Frontend:** interfaz de cursos conectada con el servicio CRUD, con listado, creación, edición, eliminación confirmada, filtros por categoría y nivel, y estados de carga y error. La carga inicial se cancela al desmontar la página. Los estilos usan CSS responsive.
 - **Despliegue:** pendiente.
 
 ## Ejecución en local
@@ -29,7 +29,7 @@ Ejecutar `npm run dev` desde la raíz produce `ENOENT` porque allí no hay un `p
 
 ## Uso de la IA
 
-Se ha utilizado Copilot en VS Code como apoyo para revisar y mejorar la documentación inicial. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
+Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarrollo. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
 
 ### Errores y problemas detectados y correcciones manuales
 

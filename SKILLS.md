@@ -4,7 +4,7 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
 
 ## Herramientas de IA utilizadas
 - **Claude**: planificación, estructura del proyecto y generación de código.
-- **GitHub Copilot** (en VS Code): autocompletado mientras escribía código. *(Quítalo si no lo usas.)*
+- **GitHub Copilot** (en VS Code): autocompletado mientras escribía código.
 
 ## Prompts principales
 
