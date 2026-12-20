@@ -48,6 +48,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 12 | Al editar un curso, borrar la fecha de inicio enviaba `undefined`; JSON omitía el campo y el backend conservaba la fecha anterior. | Al revisar el flujo de edición de un campo opcional. | En edición, el formulario envía `null` cuando la fecha se borra, para que el backend elimine el valor; al crear se mantiene el comportamiento anterior. |
 | 13 | El formulario reutilizaba el objeto completo del curso y podía incluir `_id`, `__v` y marcas de tiempo en el `PUT`. | Al revisar el estado inicial del formulario y los campos enviados por el cliente. | El formulario ahora copia solo los campos editables y el controlador aplica una lista permitida antes de actualizar. |
 | 14 | La actualización usaba la opción `new: true` de Mongoose para devolver el documento actualizado. | Al revisar las opciones de `findByIdAndUpdate` con la versión Mongoose 9 del proyecto. | La sustituí por `returnDocument: "after"`, que expresa explícitamente que se quiere la versión posterior a la actualización. |
+| 15 | `notFound` y `errorHandler` se montaban también dentro del router de cursos, además de estar registrados globalmente. | Al revisar el montaje de las rutas en `course.routes.js` y `index.js`. | Quité las copias del router: Express propaga los errores al manejador global y el 404 global responde a las rutas no encontradas. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
 
