@@ -86,7 +86,7 @@ textarea:focus-visible {
 .eyebrow {
   margin: 0 0 6px;
   color: var(--color-accent-text);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 750;
   letter-spacing: 0.14em;
   text-transform: uppercase;
