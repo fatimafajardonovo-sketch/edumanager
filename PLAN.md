@@ -93,3 +93,4 @@
 | 20/12/2026 | Se apilaron los campos del formulario en una columna hasta 950 px para evitar que las opciones de los selects se corten en el panel estrecho. |
 | 20/12/2026 | Se ampliaron los botones y los campos a 44 px de alto y se evitó que "Ver detalle" se parta en dos líneas; si no caben, los botones de la tarjeta pasan a otra fila. Comprobado entre 320 y 1440 px con una API simulada. |
 | 20/12/2026 | Se limitó el formulario fijo (sticky) a las ventanas en las que cabe entero, para no dejar el botón de guardar fuera de la pantalla en móvil horizontal ni a 1280×720. Al pulsar "Editar", la página vuelve al formulario si ha quedado por encima de la vista. |
+| 20/12/2026 | Se dio un ancho mínimo a los selects de los filtros en pantallas estrechas para que "Programación" se lea completo. |

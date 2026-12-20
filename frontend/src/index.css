@@ -637,6 +637,11 @@ h2 {
   .course-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Ancho mínimo para que se lea "Programación" completo en el select */
+  .filters label {
+    flex: 1 1 155px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -677,7 +682,7 @@ h2 {
 
   .filters {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
     gap: 9px;
     padding: 12px;
   }
