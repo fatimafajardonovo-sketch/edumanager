@@ -23,12 +23,16 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
   - Frontend: `VITE_API_URL`.
 
 ## Comandos
-```bash
-# backend (http://localhost:3000)
-cd backend && npm install && npm run dev
+```powershell
+# Backend en PowerShell (http://localhost:3000)
+Set-Location .\backend
+npm install
+npm run dev
 
-# frontend (http://localhost:5173)
-cd frontend && npm install && npm run dev
+# Frontend en otra terminal de PowerShell (http://localhost:5173)
+Set-Location .\frontend
+npm install
+npm run dev
 ```
 
 ## Reglas para la IA
@@ -41,3 +45,4 @@ cd frontend && npm install && npm run dev
 - Añade comentarios breves donde el código no sea evidente.
 - Si hay varias formas de hacer algo, propón la más sencilla adecuada al nivel de la asignatura.
 - Todo lo que generes debe poder ejecutarse. El alumno lo revisará y lo probará antes de hacer commit.
+- El entorno de desarrollo es Windows con PowerShell: da siempre comandos compatibles (sin `&&` ni `mkdir -p`).
