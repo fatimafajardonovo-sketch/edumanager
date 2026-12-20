@@ -24,11 +24,11 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
   > "Genera un archivo requests.http para REST Client y una colección de Postman con todas las peticiones del CRUD de cursos, usando una variable para la URL base."
 
 - **Servicio de la API en React**
-  > "Crea src/api/courses.js con funciones getCourses, getCourse, createCourse, updateCourse y deleteCourse usando fetch y la variable import.meta.env.VITE_API_URL."
+  > "Crea frontend/src/services/api.js con las funciones getCourses, createCourse, updateCourse y deleteCourse usando fetch y la variable import.meta.env.VITE_API_URL. Centraliza el tratamiento de errores y permite pasar un AbortSignal a getCourses."
 
 - **Componentes React**
-  > "Crea un componente CourseForm controlado con useState que sirva para crear y editar. Si recibe un curso inicial, que rellene los campos. Al enviar, que llame a onSubmit y limpie el formulario. Estilos con Tailwind."
-  > "Crea CourseList y CourseCard para mostrar los cursos en tarjetas con botones de Editar y Eliminar (con confirmación)."
+  > "Crea un componente CourseForm controlado con useState que sirva para crear y editar. Si recibe un curso, rellena los campos; al enviar, llama a onSubmit. Usa CSS responsive, sin Tailwind."
+  > "Crea CoursesPage y CourseCard para mostrar los cursos en tarjetas, con filtros y botones para editar y eliminar (con confirmación)."
 
 - **Resolver errores**
   > "Tengo este error al llamar a la API desde React: [pego el error]. Explícame la causa y cómo solucionarlo."

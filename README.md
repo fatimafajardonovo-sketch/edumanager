@@ -47,3 +47,13 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 11 | La URL configurada en `VITE_API_URL` incluía `/api`, pero el servicio del frontend ya añade ese prefijo; las peticiones acababan en `/api/api/courses` y recibían un 404. | Al probar el frontend desplegado y ver el mensaje `Ruta no encontrada: /api/api/courses`. | Configuré `VITE_API_URL` en Vercel con el dominio base de la API, sin `/api`, y volví a desplegar el frontend. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
+
+## Reflexión sobre el uso de IA
+
+La IA me ayudó a avanzar más rápido al proponer la estructura inicial, el CRUD y componentes de React. Aun así, tuve que revisar cada propuesta y probarla con la API, porque algunos detalles de integración no coincidían con el proyecto.
+
+Uno de los errores más claros apareció al desplegar el frontend: se configuró `VITE_API_URL` con el sufijo `/api`, pero el servicio ya lo añadía, por lo que las peticiones terminaban en `/api/api/courses`. Lo detecté al probar la web publicada y lo corregí usando como valor la URL base del backend. También adapté propuestas al uso de CommonJS de la asignatura y retiré Tailwind, que ya no se utilizaba.
+
+Lo que más me costó controlar fue la configuración entre frontend, backend, variables de entorno y Vercel. Al revisar y probar el código entendí mejor cómo se construyen las URLs de la API, cómo se comparte la conexión de MongoDB en el backend desplegado y por qué hay que volver a compilar el frontend después de cambiar sus variables de entorno.
+
+Volvería a usar IA como apoyo para explorar soluciones y acelerar tareas repetitivas, pero no para aceptar el código sin revisarlo. Las pruebas locales y de producción fueron necesarias para encontrar errores que no eran evidentes leyendo solo las propuestas.
