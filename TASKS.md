@@ -50,6 +50,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Botones y campos con 44 px de alto y texto de los botones en una sola línea, comprobado entre 320 y 1440 px.
 - ✅ Fijar el formulario solo cuando cabe entero en la ventana y volver a él al pulsar "Editar"; comprobado a 740×360 y 1280×720.
 - ✅ Evitar que se corten los selects de los filtros en pantallas estrechas.
+- ✅ Usar `100dvh`, limitar el hover a dispositivos con ratón y respetar `prefers-reduced-motion`.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.
