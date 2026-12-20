@@ -62,7 +62,7 @@
 - Los campos del formulario pasan a una columna en viewports estrechos para mantener legibles los selects.
 - El formulario solo queda fijo (sticky) si la ventana tiene altura suficiente para mostrarlo completo; en el resto se desplaza con la página.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
-- Los commits usan prefijos (`feat:`, `fix:`, `docs:`, `chore:`). Algunos antiguos de documentación llevan `feat:`; no se reescriben porque ya están publicados y fusionados en `main`.
+- Los commits usan prefijos (`feat:`, `fix:`, `docs:`, `chore:`).
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
 ## Historial del proyecto
