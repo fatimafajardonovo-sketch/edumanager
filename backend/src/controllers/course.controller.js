@@ -1,6 +1,18 @@
 // Importa el modelo de cursos
 const Course = require("../models/Course");
 
+const editableCourseFields = [
+  "titulo",
+  "descripcion",
+  "profesor",
+  "categoria",
+  "nivel",
+  "duracionHoras",
+  "precio",
+  "fechaInicio",
+  "activo",
+];
+
 // GET /api/courses - Obtengo todos los cursos
 async function getCourses(req, res, next) {
   try {
@@ -31,7 +43,20 @@ async function createCourse(req, res, next) {
 // PUT /api/courses/:id - Actualizar un curso
 async function updateCourse(req, res, next) {
   try {
-    const course = await Course.findByIdAndUpdate(req.params.id, req.body, {
+    const requestBody = req.body || {};
+    const updateData = {};
+
+    for (const field of editableCourseFields) {
+      if (Object.prototype.hasOwnProperty.call(requestBody, field)) {
+        updateData[field] = requestBody[field];
+      }
+    }
+
+    if (Object.keys(updateData).length === 0) {
+      return res.status(400).json({ mensaje: "No hay campos válidos para actualizar" });
+    }
+
+    const course = await Course.findByIdAndUpdate(req.params.id, updateData, {
       new: true,
       runValidators: true // Comprueba que los datos sean correctos
     });
