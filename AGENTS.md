@@ -9,7 +9,7 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 - **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
 - **Frontend:** React (Vite), CSS responsive y `fetch` para las peticiones.
 - **Estructura del backend:** `config/`, `models/`, `controllers/`, `routes/` y `middlewares/`.
-- **Estructura del frontend:** `api/` (llamadas a la API), `components/` (componentes reutilizables) y `App.jsx`.
+- **Estructura del frontend:** `services/` (llamadas a la API), `components/` (componentes reutilizables), `pages/` (pantallas) y `App.jsx`.
 - **Nomenclatura:**
   - Variables y funciones en `camelCase`.
   - Componentes en `PascalCase`.
