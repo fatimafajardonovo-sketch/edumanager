@@ -27,8 +27,10 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Comprobar la persistencia en MongoDB Atlas mediante lectura posterior desde la API.
 
 ## Frontend
-- ⬜ Proyecto React (Vite) con Tailwind CSS.
-- ⬜ Variable `VITE_API_URL` y `.env.example`.
+- ✅ Inicializar proyecto React con Vite.
+- ⬜ Configurar Tailwind CSS en Vite.
+- ✅ Crear `frontend/.env.example` con `VITE_API_URL`.
+- ⬜ Usar `VITE_API_URL` desde el servicio del frontend.
 - ⬜ Servicio `api/courses.js` con las llamadas a la API.
 - ⬜ Listado de cursos (GET) con estados de carga y error.
 - ⬜ Componente `CourseCard`.
@@ -45,7 +47,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 
 ## Documentación
 - ⬜ README: descripción, instalación, URLs de despliegue y diagrama Mermaid.
-- ⬜ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
+- ✅ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
 - ⬜ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
 - ⬜ Reflexión final sobre el proceso con IA.
 - ⬜ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.

@@ -1,6 +1,12 @@
 # edumanager
 Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consultar, editar y eliminar cursos formativos. Desarrollado con apoyo crítico de IA.
 
+## Estado actual
+
+- **Backend:** CRUD de cursos implementado y probado localmente, incluidos casos de error y lectura posterior de los datos guardados en MongoDB Atlas.
+- **Frontend:** proyecto inicializado con Vite y React. La pantalla actual sigue siendo la plantilla de Vite; la interfaz de cursos, la conexión con la API y los filtros están pendientes. Tailwind está incluido como dependencia, pero todavía no está activado en Vite.
+- **Despliegue:** pendiente.
+
 ## Uso de la IA
 
 Se ha utilizado Copilot en VS Code como apoyo para revisar y mejorar la documentación inicial. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
