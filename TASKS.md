@@ -6,22 +6,25 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Definir la idea, el nombre y la descripción del proyecto.
 - ✅ Definir el modelo de datos `Course` y los endpoints.
 - ✅ Crear PLAN.md, AGENTS.md y SKILLS.md.
-- 🔄 Crear TASKS.md y el repositorio en GitHub (primer commit).
+- ✅ Crear TASKS.md y el repositorio en GitHub (primer commit).
 
 ## Backend
 - ✅ Inicializar el proyecto Express (`npm init`, dependencias, `nodemon`).
 - ✅ Configurar `.env` y `.env.example` (`MONGODB_URI`, `PORT`).
 - ✅ Conexión a MongoDB Atlas (`config/db.js`).
 - ✅ Modelo `Course` con Mongoose y sus validaciones.
-- ✅ Controlador con el CRUD completo (`getAll`, `getById`, `create`, `update`, `remove`).
+- ✅ Controlador con el CRUD completo (`getCourses`, `getCourse`, `createCourse`, `updateCourse`, `deleteCourse`).
 - ✅ Rutas `/api/courses`.
-- ✅ Middlewares 404 y 500 (con 400 para un id no válido o una validación fallida).
+- ✅ Middlewares `notFound` (404) y `errorHandler` (400/500).
 - ✅ Configurar CORS.
+- ✅ Adaptar el código a CommonJS, la convención de la asignatura.
 
 ## Pruebas de la API
 - ✅ Archivo `requests.http` con todas las peticiones.
-- ✅ Colección de Postman (`.postman.json`).
-- ✅ Probar los casos de error (id inexistente, campos obligatorios vacíos).
+- ✅ Colección de Postman (`courses.postman.json`) con tests automáticos.
+- ✅ Probar el flujo CRUD completo en local (crear, listar, obtener, actualizar y eliminar).
+- ✅ Probar los casos de error (id inexistente, id mal formado, campos obligatorios vacíos, ruta desconocida).
+- ✅ Comprobar la persistencia en MongoDB Atlas mediante lectura posterior desde la API.
 
 ## Frontend
 - ⬜ Proyecto React (Vite) con Tailwind CSS.
@@ -42,6 +45,7 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 
 ## Documentación
 - ⬜ README: descripción, instalación, URLs de despliegue y diagrama Mermaid.
+- ⬜ Actualizar PLAN.md con el historial del proyecto y las decisiones tomadas.
 - ⬜ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
 - ⬜ Reflexión final sobre el proceso con IA.
-- ⬜ Revisar que `.env` no está subido y que `.gitignore` es correcto.
+- ⬜ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.
