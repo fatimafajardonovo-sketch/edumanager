@@ -27,6 +27,12 @@
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -136,9 +142,21 @@ h2 {
 }
 
 .form-panel {
-  position: sticky;
-  top: 24px;
   padding: 24px;
+  scroll-margin-top: 24px;
+}
+
+/* El formulario solo se fija si cabe entero en la ventana: a partir de 951 px
+   usa dos columnas y es más bajo; entre 701 y 950 px usa una y es más alto.
+   Si crece (por ejemplo, con un error), tiene su propio scroll. */
+@media (min-width: 951px) and (min-height: 800px),
+  (min-width: 701px) and (min-height: 970px) {
+  .form-panel {
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
 }
 
 .course-form,
@@ -639,10 +657,6 @@ h2 {
 
   .page-layout {
     grid-template-columns: 1fr;
-  }
-
-  .form-panel {
-    position: static;
   }
 }
 
