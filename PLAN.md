@@ -98,3 +98,4 @@ El proyecto se desarrolló en un solo día, así que las entradas se ordenan por
 | 20/12/2026 | 17:53 | La API responde con 400, en lugar de 500, cuando el JSON de la petición está mal escrito; se añadió la prueba a `requests.http` y a Postman. |
 | 20/12/2026 | 17:53 | Se amplió a 44 px la zona táctil de "Curso activo" y se unificó el formato del precio entre la tarjeta y el detalle con `formatPrice`. |
 | 20/12/2026 | 17:53 | Se añadieron los prompts principales al `README.md` y se ajustó en `AGENTS.md` la norma de nombres de archivo del backend. |
+| 20/12/2026 | 17:55 | Se aclaró en el `README.md` qué correcciones de la revisión final aplicó la IA y se completó la reflexión. |

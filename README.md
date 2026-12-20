@@ -76,6 +76,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | Backend | Ayudó a generar el modelo Mongoose, las operaciones CRUD, las rutas y los middlewares. | Adapté el código a CommonJS, corregí imports y manejo de errores, preparé la conexión para Vercel y limité los campos aceptados en el `PUT`. |
 | Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas, los filtros, la búsqueda y la vista de detalle. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB, añadí búsqueda local insensible a mayúsculas y tildes, y verifiqué el detalle y el paso directo a edición con el endpoint existente. |
 | Despliegue y documentación | Ayudó a configurar Vercel y a preparar ejemplos de pruebas y documentación. | Probé la aplicación en producción, detecté y corregí el prefijo `/api` duplicado, comprobé la persistencia y documenté los errores y aprendizajes. |
+| Revisión final | Claude corrigió detalles responsive y el error 400 de la API, completó la configuración de Git y la documentación, y contrastó el proyecto con los requisitos. | Indiqué los problemas que había que resolver y decidí qué cambios publicar. |
 
 ### Prompts principales
 
@@ -90,7 +91,9 @@ Estos son los prompts más importantes, resumidos. La lista completa, con los aj
 | Búsqueda | "Añade una búsqueda local por título y profesor, combinada con los filtros existentes. Ignora mayúsculas y tildes." |
 | Responsive | "Corrige poco a poco estos problemas responsive, con un commit en español por cambio y actualizando los .md." |
 
-### Errores y problemas detectados y correcciones manuales
+### Errores detectados y correcciones
+
+Las correcciones 19 a 22 y el ajuste de los filtros de la 18 las aplicó Claude a petición mía, en la revisión final.
 
 | # | Error o problema observado | Cómo se detectó | Corrección |
 |---|---|---|---|
@@ -126,5 +129,7 @@ Uno de los errores más claros apareció al desplegar el frontend: se configuró
 Lo que más me costó controlar fue la configuración entre frontend, backend, variables de entorno y Vercel. Al revisar y probar el código entendí mejor cómo se construyen las URLs de la API, cómo se comparte la conexión de MongoDB en el backend desplegado y por qué hay que volver a compilar el frontend después de cambiar sus variables de entorno.
 
 En las últimas mejoras añadí búsqueda local sin distinción de mayúsculas ni tildes y una vista de detalle que aprovecha el endpoint existente, desde la que también se puede abrir la edición del curso. La búsqueda, el detalle y el paso a edición se probaron en el navegador con respuestas simuladas de la API; también pasaron el lint y la compilación del frontend.
+
+En la fase final usé Claude para corregir detalles responsive, revisar la documentación y comprobar los requisitos. Yo indiqué los problemas y decidí qué cambios publicar. También vi que una corrección puede causar otro problema: al apilar los campos para que se leyeran los selects, el formulario fijo se hizo más alto y ocultaba todavía más el botón de guardar.
 
 Volvería a usar IA como apoyo para explorar soluciones y acelerar tareas repetitivas, pero no para aceptar el código sin revisarlo. Las pruebas locales y de producción fueron necesarias para encontrar errores que no eran evidentes leyendo solo las propuestas.
