@@ -4,7 +4,7 @@ Gestor de cursos fullstack (React + Node/Express + MongoDB) para crear, consulta
 ## Estado actual
 
 - **Backend:** CRUD de cursos implementado y probado localmente, incluidos casos de error y lectura posterior de los datos guardados en MongoDB Atlas.
-- **Frontend:** proyecto inicializado con Vite y React. La pantalla actual sigue siendo la plantilla de Vite; la interfaz de cursos, la conexión con la API y los filtros están pendientes. Tailwind está incluido como dependencia, pero todavía no está activado en Vite.
+- **Frontend:** proyecto inicializado con Vite y React. El servicio `src/services/api.js` ya tiene las cinco operaciones CRUD y se verificó contra la API local. La pantalla actual sigue siendo la plantilla de Vite; falta conectar el servicio a la interfaz de cursos y añadir los filtros. Tailwind está incluido como dependencia, pero todavía no está activado en Vite.
 - **Despliegue:** pendiente.
 
 ## Ejecución en local
