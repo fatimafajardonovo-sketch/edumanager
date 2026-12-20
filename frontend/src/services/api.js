@@ -1,41 +1,59 @@
-// Centraliza las llamadas a la API. La URL base viene de una variable de entorno.
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL;
 
-// Lee la respuesta y lanza el mensaje de error de la API si algo falla
-async function handleResponse(res) {
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.errores?.join(", ") || data.mensaje || "Error en la petición");
+async function request(path, { method = "GET", body, signal } = {}) {
+  if (!API_URL) {
+    throw new Error("Falta configurar VITE_API_URL en el entorno del frontend.");
+  }
+
+  const response = await fetch(
+    `${API_URL.replace(/\/+$/, "")}/api/courses${path}`,
+    {
+      method,
+      headers: body === undefined ? {} : { "Content-Type": "application/json" },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    },
+  );
+
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    if (response.ok) {
+      throw new Error("La API devolvió una respuesta JSON no válida.");
+    }
+
+    throw new Error(`Error HTTP ${response.status}: respuesta no válida.`);
+  }
+
+  if (!response.ok) {
+    const validationErrors = data.errores?.join(", ");
+    throw new Error(
+      validationErrors ||
+        data.mensaje ||
+        data.error ||
+        `Error HTTP ${response.status}.`,
+    );
+  }
+
   return data;
 }
 
-// GET /api/courses -> listar
-export async function getCourses() {
-  const res = await fetch(`${API_URL}/api/courses`);
-  return handleResponse(res);
+export function getCourses({ signal } = {}) {
+  return request("", { signal });
 }
 
-// POST /api/courses -> crear
-export async function createCourse(data) {
-  const res = await fetch(`${API_URL}/api/courses`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
-  });
-  return handleResponse(res);
+export function createCourse(course) {
+  return request("", { method: "POST", body: course });
 }
 
-// PUT /api/courses/:id -> actualizar
-export async function updateCourse(id, data) {
-  const res = await fetch(`${API_URL}/api/courses/${id}`, {
+export function updateCourse(id, course) {
+  return request(`/${encodeURIComponent(id)}`, {
     method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data),
+    body: course,
   });
-  return handleResponse(res);
 }
 
-// DELETE /api/courses/:id -> eliminar
-export async function deleteCourse(id) {
-  const res = await fetch(`${API_URL}/api/courses/${id}`, { method: "DELETE" });
-  return handleResponse(res);
+export function deleteCourse(id) {
+  return request(`/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
