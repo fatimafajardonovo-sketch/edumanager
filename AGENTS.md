@@ -6,7 +6,7 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 **Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia (CRUD completo). Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
 
 ## Stack y convenciones
-- **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa ES Modules (`import`/`export`).
+- **Backend:** Node.js, Express y Mongoose (MongoDB Atlas). Usa **CommonJS** (`require` / `module.exports`), igual que en las PEC anteriores.
 - **Frontend:** React (Vite), Tailwind CSS y `fetch` para las peticiones.
 - **Estructura del backend:** `config/`, `models/`, `controllers/`, `routes/` y `middlewares/`.
 - **Estructura del frontend:** `api/` (llamadas a la API), `components/` (componentes reutilizables) y `App.jsx`.
