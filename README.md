@@ -43,6 +43,27 @@ npm run dev
 
 Ejecutar `npm run dev` desde la raíz produce `ENOENT` porque allí no hay un `package.json`. El servidor frontend se inicia correctamente al entrar en `frontend/`.
 
+## Variables de entorno
+
+Cada aplicación tiene su propio archivo `.env`, creado a partir del ejemplo correspondiente. No subas esos archivos reales al repositorio; contienen configuración privada.
+
+En `backend/.env`:
+
+```env
+MONGODB_URI=your_mongodb_atlas_connection_string
+PORT=3000
+```
+
+`MONGODB_URI` debe contener la URI de conexión de MongoDB Atlas. `PORT` configura el puerto del backend en local; en Vercel, la plataforma gestiona el servidor.
+
+En `frontend/.env`:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+`VITE_API_URL` es la URL base de la API, sin `/api`, porque el servicio del frontend añade ese prefijo. En Vercel, configúrala en el proyecto frontend con `https://edumanager-tawny.vercel.app` y vuelve a desplegar para que el nuevo valor se incorpore al build.
+
 ## Uso de la IA
 
 Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarrollo. Las propuestas se contrastan con el alcance del proyecto antes de incorporarlas.
