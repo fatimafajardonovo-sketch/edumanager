@@ -32,7 +32,7 @@ Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA
 - **Nomenclatura:**
   - Variables y funciones en `camelCase`.
   - Componentes en `PascalCase`.
-  - Archivos del backend en `kebab-case` (por ejemplo `course.controller.js`).
+  - Controladores y rutas del backend como `recurso.tipo.js` (por ejemplo `course.controller.js`), modelos en `PascalCase` (`Course.js`) y middlewares en `camelCase` (`errorHandler.js`).
   - Variables de entorno en `UPPER_SNAKE_CASE`.
 - Los campos del modelo van en español y sin tildes (`titulo`, `duracionHoras`, `fechaInicio`...).
 - Las respuestas de la API son siempre **JSON**, con códigos HTTP correctos: 200, 201, 400, 404 y 500.

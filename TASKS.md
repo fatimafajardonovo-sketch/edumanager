@@ -70,3 +70,4 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Completar `.gitignore` (`.vercel`, `*.log`, `.DS_Store`) y `.gitattributes`.
 - ✅ Limpiar el formato de PLAN.md y ordenar su historial por hora.
 - ✅ Detallar en AGENTS.md el rol y la revisión de cada agente, y en SKILLS.md los ajustes realizados.
+- ✅ Añadir al README los prompts principales, con enlace a SKILLS.md.

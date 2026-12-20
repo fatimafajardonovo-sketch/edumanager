@@ -77,6 +77,19 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | Frontend | Propuso el servicio `fetch`, el formulario reutilizable, las tarjetas, los filtros, la búsqueda y la vista de detalle. | Conecté y probé el CRUD, ajusté el envío de la fecha opcional, evité enviar metadatos de MongoDB, añadí búsqueda local insensible a mayúsculas y tildes, y verifiqué el detalle y el paso directo a edición con el endpoint existente. |
 | Despliegue y documentación | Ayudó a configurar Vercel y a preparar ejemplos de pruebas y documentación. | Probé la aplicación en producción, detecté y corregí el prefijo `/api` duplicado, comprobé la persistencia y documenté los errores y aprendizajes. |
 
+### Prompts principales
+
+Estos son los prompts más importantes, resumidos. La lista completa, con los ajustes y las técnicas, está en [SKILLS.md](SKILLS.md).
+
+| Parte | Prompt |
+|---|---|
+| Planificación | "Quiero hacer una mini app fullstack para gestionar cursos de una academia con React, Node, Express y MongoDB Atlas. Propón los campos de la entidad Course, los endpoints REST y una estructura de carpetas sencilla." |
+| Backend | "Crea un controlador de Express para Course usando async/await y next(error). Devuelve 404 si el curso no existe y 400 si el id no es válido." |
+| Pruebas | "Genera un archivo requests.http para REST Client y una colección de Postman con todas las peticiones del CRUD de cursos." |
+| Frontend | "Crea un componente CourseForm controlado con useState que sirva para crear y editar. Si recibe un curso, rellena los campos; al enviar, llama a onSubmit." |
+| Búsqueda | "Añade una búsqueda local por título y profesor, combinada con los filtros existentes. Ignora mayúsculas y tildes." |
+| Responsive | "Corrige poco a poco estos problemas responsive, con un commit en español por cambio y actualizando los .md." |
+
 ### Errores y problemas detectados y correcciones manuales
 
 | # | Error o problema observado | Cómo se detectó | Corrección |
@@ -96,7 +109,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 13 | El formulario reutilizaba el objeto completo del curso y podía incluir `_id`, `__v` y marcas de tiempo en el `PUT`. | Al revisar el estado inicial del formulario y los campos enviados por el cliente. | El formulario ahora copia solo los campos editables y el controlador aplica una lista permitida antes de actualizar. |
 | 14 | La actualización usaba la opción `new: true` de Mongoose para devolver el documento actualizado. | Al revisar las opciones de `findByIdAndUpdate` con la versión Mongoose 9 del proyecto. | La sustituí por `returnDocument: "after"`, que expresa explícitamente que se quiere la versión posterior a la actualización. |
 | 15 | `notFound` y `errorHandler` se montaban también dentro del router de cursos, además de estar registrados globalmente. | Al revisar el montaje de las rutas en `course.routes.js` y `index.js`. | Quité las copias del router: Express propaga los errores al manejador global y el 404 global responde a las rutas no encontradas. |
-| 16 | La página conservaba el idioma `en` y el título genérico de la plantilla Vite. | Al revisar los metadatos HTML antes de la entrega. | Configuré `lang="es"` y un título descriptivo: `EduManager | Gestión de cursos`. |
+| 16 | La página conservaba el idioma `en` y el título genérico de la plantilla Vite. | Al revisar los metadatos HTML antes de la entrega. | Configuré `lang="es"` y un título descriptivo: `EduManager \| Gestión de cursos`. |
 | 17 | En pantallas estrechas, los textos pequeños y los nombres largos podían dificultar la lectura y desbordar las tarjetas; el botón de cerrar edición tenía un área táctil reducida. | Al revisar los detalles responsive en móvil. | Subí los controles a 16 px y los textos pequeños a 12 px, incluido `.eyebrow` (de 11 px a 12 px); permití cortar palabras largas, mantuve los datos en una línea y amplié el botón × a 44 px. |
 | 18 | Mantener los datos de las tarjetas en una línea (corrección 17) cortaba con "…" los nombres largos del profesor, y los selects del formulario y de los filtros cortaban "Programación". | Al revisar la web a unos 905 px y medir los selects en otros anchos. | Se permitieron varias líneas en los datos, se apiló el formulario hasta 950 px y se dio un ancho mínimo a los filtros. |
 | 19 | El formulario fijo (sticky) dejaba el botón de guardar fuera de la pantalla, y apilar sus campos lo hizo aún más alto. | Al probar a 740×360 y 1280×720. | El formulario solo se fija si cabe entero en la ventana. Como en el resto de tamaños puede quedar fuera de la vista, "Editar" vuelve a él. |
