@@ -84,3 +84,5 @@
 | 20/12/2026 | Se añadió búsqueda local por título y profesor, insensible a mayúsculas y tildes, combinada con los filtros de categoría y nivel y con una opción para limpiarlos. |
 | 20/12/2026 | Se añadió la vista de detalle en un diálogo responsive con estados de carga y error, usando el endpoint existente `GET /api/courses/:id` y etiquetas compartidas con las tarjetas. |
 | 20/12/2026 | Se añadió desde el detalle el acceso directo al formulario de edición, con cierre del diálogo y desplazamiento hasta el formulario. |
+| 20/12/2026 | Se añadieron tres cursos de ejemplo en producción: React y TypeScript para aplicaciones modernas, Italiano básico para viajeros e Ilustración digital con Procreate; se verificaron los textos y sus tildes. |
+| 20/12/2026 | Se verificaron en producción la búsqueda sin tildes, su combinación con los filtros, la limpieza, el detalle con `GET /api/courses/:id` (respuesta 200), las fechas y el paso directo a edición. |
