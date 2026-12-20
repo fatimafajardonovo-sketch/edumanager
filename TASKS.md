@@ -71,3 +71,4 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Limpiar el formato de PLAN.md y ordenar su historial por hora.
 - ✅ Detallar en AGENTS.md el rol y la revisión de cada agente, y en SKILLS.md los ajustes realizados.
 - ✅ Añadir al README los prompts principales, con enlace a SKILLS.md.
+- ✅ Indicar en el README qué correcciones de la revisión final aplicó la IA.
