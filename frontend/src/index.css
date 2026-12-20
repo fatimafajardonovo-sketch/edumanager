@@ -1,8 +1,19 @@
 :root {
+  --color-page: #f8f6f6;
+  --color-surface: #fff;
+  --color-text: #292529;
+  --color-muted: #71717a;
+  --color-border: #e7e2e4;
+  --color-accent: #b42332;
+  --color-accent-hover: #951d2a;
+  --color-accent-soft: #fff0f1;
+  --color-accent-text: #982631;
+  --color-subtle: #f8f5f5;
+
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  color: #202b2a;
-  background: #f5f7f4;
+  color: var(--color-text);
+  background: var(--color-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -38,6 +49,14 @@ button:disabled {
   opacity: 0.65;
 }
 
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgb(180 35 50 / 24%);
+  outline-offset: 2px;
+}
+
 .app-shell {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
@@ -59,14 +78,14 @@ button:disabled {
   place-items: center;
   border-radius: 18px;
   color: #fff;
-  background: #247766;
+  background: var(--color-accent);
   font-size: 28px;
   font-weight: 750;
 }
 
 .eyebrow {
   margin: 0 0 6px;
-  color: #52877b;
+  color: var(--color-accent-text);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: 0.14em;
@@ -82,7 +101,7 @@ p {
 
 h1 {
   margin-bottom: 4px;
-  color: #1c302c;
+  color: var(--color-text);
   font-size: clamp(30px, 4vw, 42px);
   letter-spacing: -0.045em;
   line-height: 1.1;
@@ -90,14 +109,14 @@ h1 {
 
 h2 {
   margin-bottom: 0;
-  color: #203b35;
+  color: var(--color-text);
   font-size: 22px;
   letter-spacing: -0.025em;
 }
 
 .page-subtitle {
   margin: 6px 0 0;
-  color: #71817d;
+  color: var(--color-muted);
 }
 
 .page-layout {
@@ -110,10 +129,10 @@ h2 {
 .form-panel,
 .catalog-panel {
   min-width: 0;
-  border: 1px solid #e3eae5;
+  border: 1px solid var(--color-border);
   border-radius: 22px;
-  background: #fff;
-  box-shadow: 0 12px 40px rgb(34 68 59 / 5%);
+  background: var(--color-surface);
+  box-shadow: 0 12px 40px rgb(41 37 41 / 5%);
 }
 
 .form-panel {
@@ -147,7 +166,7 @@ h2 {
 
 .course-form label,
 .filters label {
-  color: #475b56;
+  color: #525057;
   font-size: 13px;
   font-weight: 650;
 }
@@ -158,11 +177,11 @@ h2 {
 .filters select {
   width: 100%;
   min-width: 0;
-  border: 1px solid #dce5df;
+  border: 1px solid #dedadd;
   border-radius: 10px;
   outline: none;
-  background: #fbfcfb;
-  color: #20312d;
+  background: #fff;
+  color: var(--color-text);
   font-size: 14px;
   font-weight: 400;
   transition: border-color 140ms ease, box-shadow 140ms ease;
@@ -185,8 +204,8 @@ h2 {
 .course-form select:focus,
 .course-form textarea:focus,
 .filters select:focus {
-  border-color: #4b9b87;
-  box-shadow: 0 0 0 3px rgb(75 155 135 / 13%);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(180 35 50 / 13%);
 }
 
 .form-grid {
@@ -205,7 +224,7 @@ h2 {
 .checkbox-field input {
   width: 16px;
   height: 16px;
-  accent-color: #247766;
+  accent-color: var(--color-accent);
 }
 
 .form-actions,
@@ -237,22 +256,22 @@ h2 {
 
 .button-primary {
   color: #fff;
-  background: #247766;
+  background: var(--color-accent);
 }
 
 .button-primary:hover:not(:disabled) {
-  background: #1d6455;
+  background: var(--color-accent-hover);
 }
 
 .button-secondary {
-  border-color: #dce5df;
-  color: #31574e;
+  border-color: #dedadd;
+  color: #49454a;
   background: #fff;
 }
 
 .button-secondary:hover:not(:disabled) {
-  border-color: #a9c8bd;
-  background: #f5faf7;
+  border-color: #c9aeb1;
+  background: #fff8f8;
 }
 
 .button-danger {
@@ -271,8 +290,8 @@ h2 {
   height: 32px;
   border: 0;
   border-radius: 9px;
-  color: #71817d;
-  background: #f2f6f3;
+  color: var(--color-muted);
+  background: var(--color-subtle);
   font-size: 23px;
   line-height: 1;
 }
@@ -291,8 +310,8 @@ h2 {
 .course-count {
   padding: 7px 10px;
   border-radius: 999px;
-  color: #347666;
-  background: #eaf5f0;
+  color: var(--color-accent-text);
+  background: var(--color-accent-soft);
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
@@ -304,7 +323,7 @@ h2 {
   margin: 22px 0;
   padding: 16px;
   border-radius: 14px;
-  background: #f6f9f6;
+  background: var(--color-subtle);
 }
 
 .filters label {
@@ -320,9 +339,19 @@ h2 {
 .course-card {
   min-width: 0;
   padding: 18px;
-  border: 1px solid #e5ebe6;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
-  background: #fff;
+  background: var(--color-surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .course-card:hover {
+    transform: translateY(-2px);
+    border-color: #d4b8bb;
+    box-shadow: 0 10px 24px rgb(41 37 41 / 7%);
+  }
 }
 
 .course-card-top {
@@ -338,24 +367,24 @@ h2 {
   padding: 5px 8px;
   border-radius: 999px;
   background: #f0f3f1;
-  color: #667570;
+  color: #666168;
   font-size: 10px;
   font-weight: 750;
 }
 
 .course-category {
-  color: #347666;
-  background: #eaf5f0;
+  color: var(--color-accent-text);
+  background: var(--color-accent-soft);
 }
 
 .course-status.is-active {
-  color: #347666;
-  background: #eaf5f0;
+  color: var(--color-accent-text);
+  background: var(--color-accent-soft);
 }
 
 .course-card h3 {
   margin: 0 0 7px;
-  color: #203b35;
+  color: var(--color-text);
   font-size: 17px;
   line-height: 1.3;
 }
@@ -363,7 +392,7 @@ h2 {
 .course-description {
   min-height: 40px;
   margin-bottom: 16px;
-  color: #788681;
+  color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -381,7 +410,7 @@ h2 {
 
 .course-details dt {
   margin-bottom: 3px;
-  color: #84918d;
+  color: #77727a;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -390,7 +419,7 @@ h2 {
 .course-details dd {
   overflow: hidden;
   margin: 0;
-  color: #40544e;
+  color: #49454a;
   font-size: 12px;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -398,14 +427,14 @@ h2 {
 
 .course-date {
   margin: 14px 0 0;
-  color: #71817d;
+  color: var(--color-muted);
   font-size: 12px;
 }
 
 .course-actions {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid #eef1ee;
+  border-top: 1px solid #efebed;
 }
 
 .course-actions .button {
@@ -418,7 +447,7 @@ h2 {
   align-content: center;
   justify-items: center;
   padding: 24px;
-  border: 1px dashed #dce6df;
+  border: 1px dashed #d9d2d5;
   border-radius: 16px;
   text-align: center;
 }
@@ -430,21 +459,21 @@ h2 {
   margin-bottom: 12px;
   place-items: center;
   border-radius: 14px;
-  color: #347666;
-  background: #eaf5f0;
+  color: var(--color-accent-text);
+  background: var(--color-accent-soft);
   font-size: 20px;
 }
 
 .empty-state h3 {
   margin-bottom: 6px;
-  color: #31574e;
+  color: var(--color-text);
   font-size: 16px;
 }
 
 .empty-state p,
 .notice {
   margin-bottom: 0;
-  color: #74817d;
+  color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -452,11 +481,11 @@ h2 {
 .notice {
   padding: 11px 13px;
   border-radius: 10px;
-  background: #f3f6f3;
+  background: var(--color-subtle);
 }
 
 .notice-error {
-  color: #9c3e36;
+  color: #982631;
   background: #fff1ef;
 }
 
@@ -531,7 +560,13 @@ h2 {
   }
 
   .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
     padding: 12px;
+  }
+
+  .filters label {
+    width: 100%;
   }
 }
