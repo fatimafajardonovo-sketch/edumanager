@@ -37,7 +37,7 @@ function CourseForm({ course, isSaving, error, onSubmit, onCancel }) {
       ...form,
       duracionHoras: Number(form.duracionHoras),
       precio: Number(form.precio),
-      fechaInicio: form.fechaInicio || undefined,
+      fechaInicio: form.fechaInicio || (course ? null : undefined),
     });
   }
 
