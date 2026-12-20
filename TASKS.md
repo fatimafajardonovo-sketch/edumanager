@@ -9,14 +9,14 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - 🔄 Crear TASKS.md y el repositorio en GitHub (primer commit).
 
 ## Backend
-- ⬜ Inicializar el proyecto Express (`npm init`, dependencias, `nodemon`).
-- ⬜ Configurar `.env` y `.env.example` (`MONGODB_URI`, `PORT`).
-- ⬜ Conexión a MongoDB Atlas (`config/db.js`).
-- ⬜ Modelo `Course` con Mongoose y sus validaciones.
-- ⬜ Controlador con el CRUD completo (`getAll`, `getById`, `create`, `update`, `remove`).
-- ⬜ Rutas `/api/courses`.
-- ⬜ Middlewares 404 y 500 (con 400 para un id no válido o una validación fallida).
-- ⬜ Configurar CORS.
+- ✅ Inicializar el proyecto Express (`npm init`, dependencias, `nodemon`).
+- ✅ Configurar `.env` y `.env.example` (`MONGODB_URI`, `PORT`).
+- ✅ Conexión a MongoDB Atlas (`config/db.js`).
+- ✅ Modelo `Course` con Mongoose y sus validaciones.
+- ✅ Controlador con el CRUD completo (`getAll`, `getById`, `create`, `update`, `remove`).
+- ✅ Rutas `/api/courses`.
+- ✅ Middlewares 404 y 500 (con 400 para un id no válido o una validación fallida).
+- ✅ Configurar CORS.
 
 ## Pruebas de la API
 - ⬜ Archivo `requests.http` con todas las peticiones.
