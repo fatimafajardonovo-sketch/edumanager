@@ -1,0 +1,62 @@
+# PLAN.md — Plan Edumanager
+
+## Objetivo
+
+**Edumanager** es una mini aplicación fullstack para gestionar el catálogo de cursos de una academia o centro de formación, con un CRUD completo.
+
+## Alcance
+
+- Entidad Principal: Course (curso).  
+- CRUD completo desde la interfaz: crear, listar, ver el detalle, editar y eliminar cursos.  
+- Filtro sencillo por categoría y nivel en el listado.  
+- Backend con Node.js, Express y MongoDB Atlas (Mongoose).  
+- Frontend con React (Vite) y Tailwind CSS.  
+- Despliegue del frontend y de la API en Vercel.
+
+## Modelo de datos (Task)
+
+| Campo | Tipo | Obligatorio | Notas |
+| :---- | :---- | :---- | :---- |
+| titulo | String | sí | Nombre del curso (3–100 caracteres). |
+| descripcion | String | no | Resumen del contenido. |
+| profesor | String | sí | Docente responsable. |
+| categoria | String | sí | Valores: programacion, idiomas, diseno, marketing u otros. |
+| nivel | String | no | Valores: basico, intermedio o avanzado. Por defecto, basico. |
+| duracionHoras | Number | sí | Mínimo 1\. |
+| precio | Number | no | En euros, mínimo 0\. Por defecto, 0\. |
+| fechaInicio | Date | no | Fecha de comienzo. |
+| activo | Boolean | no | Por defecto, true. |
+| createdAt / updatedAt | Date | no | Se rellenan solos (timestamps). |
+
+## Endpoints de la API
+
+&nbsp;
+
+| Método | Ruta | Descripción |
+| :---- | :---- | :---- |
+| GET | /api/courses | Listar todos los cursos |
+| GET | /api/courses/:id | Obtener un curso |
+| POST | /api/courses | Crear un curso |
+| PUT | /api/courses/:id | Actualizar un curso |
+| DELETE | /api/courses/:id | Eliminar un curso |
+
+&nbsp;
+
+## Fases
+
+1. **Planificación:** definir la idea, el modelo de datos y los endpoints. Crear PLAN, AGENTS, SKILLS y TASKS.  
+2. **Backend**: conexión a Atlas, modelo, controladores, rutas, validaciones y middlewares 404/500.  
+3. **Pruebas de la API:** \`requests.http\` (REST Client) y colección de Postman.  
+4. **Frontend:** listado de cursos, formulario reutilizable para crear y editar, y botón de eliminar con confirmación.  
+5. **Conexión y despliegue:** variables de entorno, CORS y despliegue en Vercel.  
+6. **Documentación**: README con el uso de la IA, los prompts y la reflexión.
+
+## Decisiones
+
+- Stack alineado con la asignatura: React, Express, MongoDB Atlas y Vercel.  
+- Proyecto organizado en dos carpetas (\`backend/\` y \`frontend/\`) dentro del mismo repositorio.  
+- Backend estructurado en models, controllers y routes para separar responsabilidades.  
+- Gestión de errores centralizada con un middleware y respuestas JSON coherentes.  
+- Un único componente \`CourseForm\` para crear y editar, para no duplicar código.  
+- Tailwind CSS para maquetar rápido y con un diseño limpio.  
+- La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
