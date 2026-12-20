@@ -3,7 +3,7 @@
 Este archivo recoge el contexto y las reglas que se dan a las herramientas de IA (asistentes de código) para que trabajen en **Edumanager** de forma coherente.
 
 ## Proyecto
-**Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia: CRUD completo, búsqueda local por título o profesor y vista de detalle. Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
+**Edumanager** es una mini app fullstack para **gestionar los cursos** de una academia: CRUD completo, búsqueda local por título o profesor y vista de detalle con acceso directo a la edición. Es un monorepo con dos carpetas, `backend/` y `frontend/`. El modelo de datos y los endpoints están definidos en `PLAN.md`.
 
 ## Agentes
 - **Claude:** apoyo para planificar el proyecto, proponer la estructura y generar/revisar partes del código.

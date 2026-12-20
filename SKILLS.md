@@ -34,7 +34,7 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
   > "Añade una búsqueda local por título y profesor, combinada con los filtros existentes. Ignora mayúsculas y tildes, incluye un botón para limpiar los filtros y adapta el campo a los estilos responsive actuales. No añadas endpoints ni dependencias."
 
 - **Vista de detalle**
-  > "Añade una vista de detalle de curso en un diálogo responsive. Al abrirla, consulta GET /api/courses/:id con getCourse, muestra estados de carga y error, permite cerrar con teclado y reutiliza las etiquetas de categoría y nivel de las tarjetas."
+  > "Añade una vista de detalle de curso en un diálogo responsive. Al abrirla, consulta GET /api/courses/:id con getCourse, muestra estados de carga y error, permite cerrar con teclado y reutiliza las etiquetas de categoría y nivel de las tarjetas. Añade una acción para cerrar el detalle, cargar ese curso en el formulario de edición y desplazarse hasta el formulario."
 
 - **Resolver errores**
   > "Tengo este error al llamar a la API desde React: [pego el error]. Explícame la causa y cómo solucionarlo."

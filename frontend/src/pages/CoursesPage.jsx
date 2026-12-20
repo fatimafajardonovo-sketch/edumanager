@@ -124,6 +124,12 @@ function CoursesPage() {
     setEditingCourse(course);
   }
 
+  function editFromDetail(course) {
+    setDetailCourseId(null);
+    startEditing(course);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function cancelEditing() {
     setFormError("");
     setEditingCourse(null);
@@ -281,6 +287,7 @@ function CoursesPage() {
           key={detailCourseId}
           courseId={detailCourseId}
           onClose={() => setDetailCourseId(null)}
+          onEdit={editFromDetail}
         />
       )}
     </main>
