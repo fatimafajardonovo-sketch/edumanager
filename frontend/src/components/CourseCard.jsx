@@ -1,23 +1,17 @@
-const categoryLabels = {
-  programacion: "Programación",
-  idiomas: "Idiomas",
-  diseno: "Diseño",
-  marketing: "Marketing",
-  otros: "Otros",
-};
+import { getCategoryLabel, getLevelLabel } from "../utils/courseLabels";
 
-const levelLabels = {
-  basico: "Básico",
-  intermedio: "Intermedio",
-  avanzado: "Avanzado",
-};
-
-function CourseCard({ course, isDeleting, onEdit, onDelete }) {
+function CourseCard({
+  course,
+  isDeleting,
+  onViewDetails,
+  onEdit,
+  onDelete,
+}) {
   return (
     <article className="course-card">
       <div className="course-card-top">
         <span className="course-category">
-          {categoryLabels[course.categoria] || course.categoria}
+          {getCategoryLabel(course.categoria)}
         </span>
         <span className={`course-status ${course.activo ? "is-active" : ""}`}>
           {course.activo ? "Activo" : "Inactivo"}
@@ -36,7 +30,7 @@ function CourseCard({ course, isDeleting, onEdit, onDelete }) {
         </div>
         <div>
           <dt>Nivel</dt>
-          <dd>{levelLabels[course.nivel] || course.nivel}</dd>
+          <dd>{getLevelLabel(course.nivel)}</dd>
         </div>
         <div>
           <dt>Duración</dt>
@@ -55,6 +49,13 @@ function CourseCard({ course, isDeleting, onEdit, onDelete }) {
       )}
 
       <div className="course-actions">
+        <button
+          className="button button-secondary"
+          type="button"
+          onClick={() => onViewDetails(course)}
+        >
+          Ver detalle
+        </button>
         <button
           className="button button-secondary"
           type="button"

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import CourseCard from "../components/CourseCard";
+import CourseDetail from "../components/CourseDetail";
 import CourseForm from "../components/CourseForm";
 import {
   createCourse,
@@ -22,6 +23,7 @@ function CoursesPage() {
   const [error, setError] = useState("");
   const [formError, setFormError] = useState("");
   const [editingCourse, setEditingCourse] = useState(null);
+  const [detailCourseId, setDetailCourseId] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [deletingId, setDeletingId] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("todas");
@@ -104,6 +106,9 @@ function CoursesPage() {
       setCourses((current) =>
         current.filter((item) => item._id !== course._id),
       );
+      if (detailCourseId === course._id) {
+        setDetailCourseId(null);
+      }
       if (editingCourse?._id === course._id) {
         setEditingCourse(null);
       }
@@ -255,6 +260,9 @@ function CoursesPage() {
                   key={course._id}
                   course={course}
                   isDeleting={deletingId === course._id}
+                  onViewDetails={(selectedCourse) =>
+                    setDetailCourseId(selectedCourse._id)
+                  }
                   onEdit={startEditing}
                   onDelete={handleDelete}
                 />
@@ -268,6 +276,13 @@ function CoursesPage() {
           )}
         </section>
       </section>
+      {detailCourseId && (
+        <CourseDetail
+          key={detailCourseId}
+          courseId={detailCourseId}
+          onClose={() => setDetailCourseId(null)}
+        />
+      )}
     </main>
   );
 }
