@@ -65,3 +65,6 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Documentar el uso de la IA: herramientas, prompts, qué generó y qué corregí.
 - ✅ Añadir la reflexión final sobre el proceso con IA.
 - ✅ Revisar que `.env` no está subido y que `.gitignore` y `.gitattributes` son correctos.
+- ✅ Completar `.gitignore` (`.vercel`, `*.log`, `.DS_Store`) y `.gitattributes`.
+- ✅ Limpiar el formato de PLAN.md y ordenar su historial por hora.
+- ✅ Detallar en AGENTS.md el rol y la revisión de cada agente, y en SKILLS.md los ajustes realizados.
