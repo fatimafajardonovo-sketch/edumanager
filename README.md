@@ -50,6 +50,7 @@ Se han utilizado Claude y GitHub Copilot en VS Code como apoyo durante el desarr
 | 14 | La actualización usaba la opción `new: true` de Mongoose para devolver el documento actualizado. | Al revisar las opciones de `findByIdAndUpdate` con la versión Mongoose 9 del proyecto. | La sustituí por `returnDocument: "after"`, que expresa explícitamente que se quiere la versión posterior a la actualización. |
 | 15 | `notFound` y `errorHandler` se montaban también dentro del router de cursos, además de estar registrados globalmente. | Al revisar el montaje de las rutas en `course.routes.js` y `index.js`. | Quité las copias del router: Express propaga los errores al manejador global y el 404 global responde a las rutas no encontradas. |
 | 16 | La página conservaba el idioma `en` y el título genérico de la plantilla Vite. | Al revisar los metadatos HTML antes de la entrega. | Configuré `lang="es"` y un título descriptivo: `EduManager | Gestión de cursos`. |
+| 17 | En pantallas estrechas, los textos pequeños y los nombres largos podían dificultar la lectura y desbordar las tarjetas; el botón de cerrar edición tenía un área táctil reducida. | Al revisar los detalles responsive en móvil. | Subí los controles a 16 px y los textos pequeños a 12 px, permití cortar palabras largas, mantuve los datos en una línea y amplié el botón × a 44 px. |
 
 Se irán añadiendo aquí los errores reales que aparezcan durante el desarrollo, junto con cómo se detectaron y corrigieron.
 
