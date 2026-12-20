@@ -43,6 +43,10 @@ export function getCourses({ signal } = {}) {
   return request("", { signal });
 }
 
+export function getCourse(id, { signal } = {}) {
+  return request(`/${encodeURIComponent(id)}`, { signal });
+}
+
 export function createCourse(course) {
   return request("", { method: "POST", body: course });
 }

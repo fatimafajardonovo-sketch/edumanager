@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import CourseCard from "../components/CourseCard";
+import CourseDetail from "../components/CourseDetail";
 import CourseForm from "../components/CourseForm";
 import {
   createCourse,
@@ -8,16 +9,26 @@ import {
   updateCourse,
 } from "../services/api";
 
+function normalizeText(text = "") {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [formError, setFormError] = useState("");
   const [editingCourse, setEditingCourse] = useState(null);
+  const [detailCourseId, setDetailCourseId] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [deletingId, setDeletingId] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("todas");
   const [levelFilter, setLevelFilter] = useState("todos");
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -41,16 +52,22 @@ function CoursesPage() {
     return () => controller.abort();
   }, []);
 
-  const filteredCourses = useMemo(
-    () =>
-      courses.filter(
-        (course) =>
-          (categoryFilter === "todas" ||
-            course.categoria === categoryFilter) &&
-          (levelFilter === "todos" || course.nivel === levelFilter),
-      ),
-    [courses, categoryFilter, levelFilter],
-  );
+  const filteredCourses = useMemo(() => {
+    const search = normalizeText(searchTerm);
+
+    return courses.filter((course) => {
+      const matchesCategory =
+        categoryFilter === "todas" || course.categoria === categoryFilter;
+      const matchesLevel =
+        levelFilter === "todos" || course.nivel === levelFilter;
+      const matchesSearch =
+        search === "" ||
+        normalizeText(course.titulo).includes(search) ||
+        normalizeText(course.profesor).includes(search);
+
+      return matchesCategory && matchesLevel && matchesSearch;
+    });
+  }, [courses, categoryFilter, levelFilter, searchTerm]);
 
   async function handleSave(courseData) {
     setFormError("");
@@ -89,6 +106,9 @@ function CoursesPage() {
       setCourses((current) =>
         current.filter((item) => item._id !== course._id),
       );
+      if (detailCourseId === course._id) {
+        setDetailCourseId(null);
+      }
       if (editingCourse?._id === course._id) {
         setEditingCourse(null);
       }
@@ -104,10 +124,27 @@ function CoursesPage() {
     setEditingCourse(course);
   }
 
+  function editFromDetail(course) {
+    setDetailCourseId(null);
+    startEditing(course);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function cancelEditing() {
     setFormError("");
     setEditingCourse(null);
   }
+
+  function clearFilters() {
+    setSearchTerm("");
+    setCategoryFilter("todas");
+    setLevelFilter("todos");
+  }
+
+  const hasActiveFilters =
+    searchTerm !== "" ||
+    categoryFilter !== "todas" ||
+    levelFilter !== "todos";
 
   return (
     <main className="app-shell">
@@ -155,6 +192,15 @@ function CoursesPage() {
           </div>
 
           <div className="filters" aria-label="Filtrar cursos">
+            <label className="filter-search">
+              Buscar
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Título o profesor"
+              />
+            </label>
             <label>
               Categoría
               <select
@@ -181,6 +227,15 @@ function CoursesPage() {
                 <option value="avanzado">Avanzado</option>
               </select>
             </label>
+            {hasActiveFilters && (
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={clearFilters}
+              >
+                Limpiar
+              </button>
+            )}
           </div>
 
           {isLoading ? (
@@ -201,7 +256,7 @@ function CoursesPage() {
               <p>
                 {courses.length === 0
                   ? "Crea el primer curso con el formulario."
-                  : "Prueba a cambiar la categoría o el nivel."}
+                  : "Prueba con otro texto o cambia la categoría o el nivel."}
               </p>
             </div>
           ) : (
@@ -211,6 +266,9 @@ function CoursesPage() {
                   key={course._id}
                   course={course}
                   isDeleting={deletingId === course._id}
+                  onViewDetails={(selectedCourse) =>
+                    setDetailCourseId(selectedCourse._id)
+                  }
                   onEdit={startEditing}
                   onDelete={handleDelete}
                 />
@@ -224,6 +282,14 @@ function CoursesPage() {
           )}
         </section>
       </section>
+      {detailCourseId && (
+        <CourseDetail
+          key={detailCourseId}
+          courseId={detailCourseId}
+          onClose={() => setDetailCourseId(null)}
+          onEdit={editFromDetail}
+        />
+      )}
     </main>
   );
 }

@@ -24,11 +24,17 @@ Aquí recojo las habilidades y los *prompts* que he usado con la IA durante el d
   > "Genera un archivo requests.http para REST Client y una colección de Postman con todas las peticiones del CRUD de cursos, usando una variable para la URL base."
 
 - **Servicio de la API en React**
-  > "Crea frontend/src/services/api.js con las funciones getCourses, createCourse, updateCourse y deleteCourse usando fetch y la variable import.meta.env.VITE_API_URL. Centraliza el tratamiento de errores y permite pasar un AbortSignal a getCourses."
+  > "Crea frontend/src/services/api.js con las funciones getCourses, getCourse, createCourse, updateCourse y deleteCourse usando fetch y la variable import.meta.env.VITE_API_URL. Centraliza el tratamiento de errores y permite pasar un AbortSignal a getCourses y getCourse."
 
 - **Componentes React**
   > "Crea un componente CourseForm controlado con useState que sirva para crear y editar. Si recibe un curso, rellena los campos; al enviar, llama a onSubmit. Usa CSS responsive, sin Tailwind."
   > "Crea CoursesPage y CourseCard para mostrar los cursos en tarjetas, con filtros y botones para editar y eliminar (con confirmación)."
+
+- **Búsqueda de cursos**
+  > "Añade una búsqueda local por título y profesor, combinada con los filtros existentes. Ignora mayúsculas y tildes, incluye un botón para limpiar los filtros y adapta el campo a los estilos responsive actuales. No añadas endpoints ni dependencias."
+
+- **Vista de detalle**
+  > "Añade una vista de detalle de curso en un diálogo responsive. Al abrirla, consulta GET /api/courses/:id con getCourse, muestra estados de carga y error, permite cerrar con teclado y reutiliza las etiquetas de categoría y nivel de las tarjetas. Añade una acción para cerrar el detalle, cargar ese curso en el formulario de edición y desplazarse hasta el formulario."
 
 - **Resolver errores**
   > "Tengo este error al llamar a la API desde React: [pego el error]. Explícame la causa y cómo solucionarlo."

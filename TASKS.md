@@ -32,13 +32,19 @@ Estado: ✅ hecho · 🔄 en curso · ⬜ pendiente
 - ✅ Estilos responsive con CSS, sin dependencias de Tailwind.
 - ✅ Crear `frontend/.env.example` con `VITE_API_URL`.
 - ✅ Usar `VITE_API_URL` desde el servicio del frontend.
-- ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD a la API.
+- ✅ Servicio `frontend/src/services/api.js` con las llamadas CRUD y la consulta de detalle a la API.
 - ✅ Probar desde el frontend las llamadas CRUD y el manejo de errores de la API local.
 - ✅ Crear `CoursesPage` con listado, estados de carga y error, y cancelación de la petición al desmontar.
 - ✅ Componente `CourseCard`.
 - ✅ Formulario reutilizable `CourseForm` para crear (POST) y editar (PUT).
 - ✅ Eliminar cursos con confirmación (DELETE).
 - ✅ Filtro por categoría y nivel.
+- ✅ Búsqueda local por título o profesor, sin distinguir mayúsculas ni tildes.
+- ✅ Limpiar conjuntamente la búsqueda y los filtros de categoría y nivel.
+- ✅ Vista de detalle por curso con `GET /api/courses/:id`, estados de carga/error y diseño responsive.
+- ✅ Reutilizar las etiquetas de categoría y nivel entre las tarjetas y el detalle.
+- ✅ Pasar desde el detalle al formulario de edición del curso seleccionado.
+- ✅ Verificar en navegador la búsqueda sin tildes, la apertura/cierre del detalle y el paso a edición con respuestas simuladas de la API.
 
 ## Despliegue
 - ✅ Desplegar la API en Vercel y configurar las variables de entorno.

@@ -8,7 +8,8 @@
 
 - Entidad Principal: Course (curso).  
 - CRUD completo desde la interfaz: crear, listar, ver el detalle, editar y eliminar cursos.  
-- Filtro sencillo por categoría y nivel en el listado.  
+- Filtros por categoría y nivel, y búsqueda local por título o profesor en el listado.
+- Vista de detalle de cada curso usando `GET /api/courses/:id`.
 - Backend con Node.js, Express y MongoDB Atlas (Mongoose).  
 - Frontend con React (Vite) y CSS responsive.
 - Despliegue del frontend y de la API en Vercel.
@@ -47,7 +48,7 @@
 1. **Planificación:** definir la idea, el modelo de datos y los endpoints. Crear PLAN, AGENTS, SKILLS y TASKS.  
 2. **Backend**: conexión a Atlas, modelo, controladores, rutas, validaciones y middlewares 404/500.  
 3. **Pruebas de la API:** \`requests.http\` (REST Client) y colección de Postman.  
-4. **Frontend:** listado de cursos, formulario reutilizable para crear y editar, y botón de eliminar con confirmación.  
+4. **Frontend:** listado y búsqueda local de cursos, vista de detalle, formulario reutilizable para crear y editar, y botón de eliminar con confirmación.
 5. **Conexión y despliegue:** variables de entorno, CORS y despliegue en Vercel.  
 6. **Documentación**: README con el uso de la IA, los prompts y la reflexión.
 
@@ -58,6 +59,9 @@
 - Backend estructurado en models, controllers y routes para separar responsabilidades.  
 - Gestión de errores centralizada con un middleware y respuestas JSON coherentes.  
 - Un único componente \`CourseForm\` para crear y editar, para no duplicar código.  
+- La búsqueda se realiza sobre los cursos ya cargados y no requiere un endpoint nuevo; normaliza mayúsculas y tildes en título y profesor.
+- La vista de detalle consulta \`GET /api/courses/:id\`, reutiliza las etiquetas de categoría y nivel de las tarjetas y permite abrir directamente la edición.
+- El detalle usa el elemento nativo \`<dialog>\` para evitar dependencias adicionales y aprovechar el comportamiento modal del navegador.
 - La interfaz se maquetó con CSS responsive para mantener los estilos simples y sin dependencias adicionales.
 - La IA se usa como apoyo. Todo el código se revisa y se prueba antes de hacer commit.
 
@@ -77,3 +81,6 @@
 | 20/12/2026 | Se corrigió la edición de la fecha opcional, se limitaron los campos actualizables para excluir metadatos de MongoDB, se sustituyó `new: true` por `returnDocument: "after"` y se centralizaron los middlewares 404/500. |
 | 20/12/2026 | Se mejoró la legibilidad responsive: controles de 16 px, textos pequeños de al menos 12 px, ajuste de palabras largas, datos en una línea y botón de cierre con área táctil de 44 px. También se establecieron `lang="es"` y el título de la página. |
 | 20/12/2026 | Se eliminó el curso de prueba con texto mal codificado y se crearon tres cursos de muestra desde la interfaz de producción; se recargó la página para verificar su persistencia. |
+| 20/12/2026 | Se añadió búsqueda local por título y profesor, insensible a mayúsculas y tildes, combinada con los filtros de categoría y nivel y con una opción para limpiarlos. |
+| 20/12/2026 | Se añadió la vista de detalle en un diálogo responsive con estados de carga y error, usando el endpoint existente `GET /api/courses/:id` y etiquetas compartidas con las tarjetas. |
+| 20/12/2026 | Se añadió desde el detalle el acceso directo al formulario de edición, con cierre del diálogo y desplazamiento hasta el formulario. |
